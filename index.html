@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="NekoHanzi">
-  <meta name="theme-color" content="#5d9e44">
+  <meta name="theme-color" content="#3a7d5c">
   <title>NekoHanzi • HSK 5 - Học Tiếng Trung Cùng Mèo Đi Tất</title>
 
-  <!-- Inline SVG Favicon & Apple Touch Icon (100% offline/self-contained) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%235d9e44'/%3E%3Ccircle cx='60' cy='64' r='44' fill='%23e3f2d7' stroke='%23213d24' stroke-width='4'/%3E%3Cpolygon points='30,48 36,20 52,36' fill='%23f59e0b' stroke='%23213d24' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpolygon points='90,48 84,20 68,36' fill='%23f59e0b' stroke='%23213d24' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cellipse cx='60' cy='64' rx='32' ry='26' fill='%23fff8e7' stroke='%23213d24' stroke-width='3.5'/%3E%3Cellipse cx='60' cy='38' rx='36' ry='8' fill='%23213d24'/%3E%3Cpath d='M40,36 Q60,14 80,36 Z' fill='%235d9e44' stroke='%23213d24' stroke-width='3'/%3E%3Cpath d='M78,28 Q98,12 102,26 Q90,32 78,28 Z' fill='%23f08ca8' stroke='%23213d24' stroke-width='2'/%3E%3Ccircle cx='48' cy='62' r='4.5' fill='%23213d24'/%3E%3Ccircle cx='72' cy='62' r='4.5' fill='%23213d24'/%3E%3Cpath d='M55,70 Q60,75 65,70' fill='none' stroke='%23213d24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" id="ios-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%235d9e44'/%3E%3Ccircle cx='90' cy='96' r='64' fill='%23e3f2d7' stroke='%23213d24' stroke-width='5'/%3E%3Cpolygon points='46,70 54,32 78,52' fill='%23fbbf24' stroke='%23213d24' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpolygon points='134,70 126,32 102,52' fill='%23fbbf24' stroke='%23213d24' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cellipse cx='90' cy='96' rx='46' ry='38' fill='%23fff8e7' stroke='%23213d24' stroke-width='4.5'/%3E%3Cellipse cx='90' cy='58' rx='54' ry='12' fill='%23213d24'/%3E%3Cpath d='M60,56 Q90,24 120,56 Z' fill='%235d9e44' stroke='%23213d24' stroke-width='4'/%3E%3Cpath d='M116,44 Q146,20 152,40 Q134,50 116,44 Z' fill='%23f08ca8' stroke='%23213d24' stroke-width='3'/%3E%3Ccircle cx='72' cy='94' r='6.5' fill='%23213d24'/%3E%3Ccircle cx='108' cy='94' r='6.5' fill='%23213d24'/%3E%3Ccircle cx='74' cy='92' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='110' cy='92' r='2.2' fill='%23ffffff'/%3E%3Cpath d='M82,106 Q90,114 98,106' fill='none' stroke='%23213d24' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <!-- Desktop SVG Favicon + Real PNG Apple Touch Icons for iOS/Android -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%233a7d5c'/%3E%3Ccircle cx='60' cy='64' r='44' fill='%23eaf4e7' stroke='%231e3329' stroke-width='4'/%3E%3Cpolygon points='30,48 36,20 52,36' fill='%23f5b041' stroke='%231e3329' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpolygon points='90,48 84,20 68,36' fill='%23f5b041' stroke='%231e3329' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cellipse cx='60' cy='64' rx='32' ry='26' fill='%23fff8e7' stroke='%231e3329' stroke-width='3.5'/%3E%3Ccircle cx='48' cy='62' r='4.5' fill='%231e3329'/%3E%3Ccircle cx='72' cy='62' r='4.5' fill='%231e3329'/%3E%3Cpath d='M55,70 Q60,75 65,70' fill='none' stroke='%231e3329' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+
+  <!-- Hanzi Writer v3.5 for Strict Stroke-Order & Shape Validation -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js" defer></script>
 
   <style>
     /* =====================================================================
@@ -578,23 +581,65 @@
       background: var(--bg-matcha-soft);
       color: var(--ink);
     }
+    .round-tab.locked {
+      background: #e5ece4;
+      color: #6b7d72;
+      border-style: dashed;
+      opacity: 0.78;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
 
     .canvas-wrap {
       position: relative;
-      width: min(300px, 82vw);
-      height: min(300px, 82vw);
+      width: min(300px, calc(100vw - 64px));
+      height: min(300px, calc(100vw - 64px));
       background: #fffef9;
       border: 2.5px solid var(--ink);
       border-radius: 18px;
       box-shadow: var(--shadow-hard);
       overflow: hidden;
       touch-action: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .canvas-wrap.flash-mistake {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(217, 72, 72, 0.25);
+    }
+    .canvas-wrap.flash-pass {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
+    }
+
+    .tiangezi-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #hanzi-writer-target {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
     }
 
     #write-canvas {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
+      z-index: 3;
       touch-action: none;
       cursor: crosshair;
     }
@@ -607,21 +652,70 @@
     }
 
     .char-btn {
-      width: 46px;
+      padding: 6px 12px;
+      min-width: 60px;
       height: 46px;
       border-radius: 12px;
       border: 2px solid var(--ink);
       background: #ffffff;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
     }
     .char-btn.active {
       background: var(--matcha);
       color: #ffffff;
       box-shadow: var(--shadow-hard-sm);
+    }
+    .char-btn.passed:not(.active) {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .char-btn .c-status {
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .write-metrics {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .write-status-msg {
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg-matcha-soft);
+    }
+    .write-status-msg.err {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .write-status-msg.ok {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+    .icon-preview-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .blur-text {
@@ -882,23 +976,39 @@
         <div id="w-char-selector" class="char-selector"></div>
 
         <div class="round-tabs">
-          <button id="rt-1" class="round-tab active" onclick="setWriteRound(1)">Vòng 1: Mẫu mờ</button>
-          <button id="rt-2" class="round-tab" onclick="setWriteRound(2)">Vòng 2: Tự nhớ</button>
-          <button id="rt-3" class="round-tab" onclick="setWriteRound(3)">Vòng 3: Tự do</button>
+          <button id="rt-1" class="round-tab active" onclick="setWriteRound(1)">Vòng 1: Tô đúng nét</button>
+          <button id="rt-2" class="round-tab locked" onclick="setWriteRound(2)">🔒 Vòng 2: Tự nhớ</button>
+          <button id="rt-3" class="round-tab locked" onclick="setWriteRound(3)">🔒 Vòng 3: Viết mù</button>
         </div>
 
-        <div class="canvas-wrap">
-          <canvas id="write-canvas"></canvas>
+        <div id="write-metrics" class="write-metrics">
+          <span class="badge badge-matcha" id="wm-strokes">Nét: 0 / —</span>
+          <span class="badge badge-hv" id="wm-mistakes">Lỗi: 0</span>
+          <span class="badge badge-en" id="wm-engine">HanziWriter</span>
         </div>
+
+        <div id="write-canvas-wrap" class="canvas-wrap">
+          <svg class="tiangezi-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(58,125,92,0.38)" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(58,125,92,0.38)" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <line x1="0" y1="0" x2="100" y2="100" stroke="rgba(58,125,92,0.28)" stroke-width="0.7" stroke-dasharray="3,3"/>
+            <line x1="100" y1="0" x2="0" y2="100" stroke="rgba(58,125,92,0.28)" stroke-width="0.7" stroke-dasharray="3,3"/>
+          </svg>
+          <div id="hanzi-writer-target"></div>
+          <canvas id="write-canvas" class="hidden"></canvas>
+        </div>
+
+        <div id="write-status-msg" class="write-status-msg">Bắt đầu viết đúng thứ tự nét của chữ hiện tại nhé!</div>
 
         <div class="row" style="justify-content:center;width:100%;">
-          <button class="btn btn-white btn-sm" onclick="undoStroke()">↩ Hoàn tác</button>
-          <button class="btn btn-white btn-sm" onclick="clearCanvas()">🧹 Xóa nét</button>
-          <button id="w-peek-btn" class="btn btn-amber btn-sm" onclick="peekTemplate()">👁 Đối chiếu chữ mẫu</button>
-          <button id="w-ai-check-btn" class="btn btn-sakura btn-sm" onclick="checkWritingWithAI()">✨ Chấm nét AI</button>
+          <button id="w-animate-btn" class="btn btn-amber btn-sm" onclick="animateCurrentChar()">▶ Xem nét mẫu</button>
+          <button class="btn btn-white btn-sm" onclick="resetCurrentCharQuiz()">↺ Viết lại chữ này</button>
+          <button id="w-check-fallback-btn" class="hidden btn btn-primary btn-sm" onclick="gradeFallbackCanvas()">✓ Chấm điểm nét</button>
+          <button id="w-undo-btn" class="hidden btn btn-white btn-sm" onclick="undoStroke()">↩ Hoàn tác</button>
+          <button id="w-ai-check-btn" class="btn btn-sakura btn-sm" onclick="checkWritingWithAI()">✨ AI nhận xét</button>
         </div>
 
-        <button id="w-complete-btn" class="btn btn-primary btn-block" onclick="completeWriteRound()">✓ Hoàn thành Vòng 1</button>
+        <button id="w-complete-btn" class="btn btn-primary btn-block" disabled onclick="completeWriteRound()">🔒 Hãy viết đúng tất cả chữ để sang Vòng 2</button>
         <div id="w-ai-feedback" class="hidden card-soft" style="width:100%;font-size:13px;"></div>
       </div>
     </section>
@@ -1172,6 +1282,22 @@
         <p class="helper">Dự án Firebase: <code>nekohanzi</code>. Nếu mở ngoại tuyến hoặc trong khung xem trước hạn chế mạng, ứng dụng vẫn chạy đầy đủ ở chế độ cục bộ.</p>
       </div>
 
+      <!-- Mobile App Logo (Real PNG Exporter for iOS Safari / Android) -->
+      <div class="card-soft stack-sm">
+        <strong style="font-size:14px;">📱 Logo ứng dụng trên iPhone / Android</strong>
+        <div class="row" style="align-items:center;gap:14px;">
+          <canvas id="app-icon-preview" width="180" height="180" class="icon-preview-box"></canvas>
+          <div class="stack-sm" style="flex:1;min-width:180px;">
+            <p class="helper">iOS Safari không dùng ảnh SVG cho màn hình chính (nên hiện chữ "N"). Hãy tải 2 file PNG thật bên dưới:</p>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" onclick="downloadAppIconPng(180, 'apple-touch-icon.png')">⬇️ Tải apple-touch-icon.png (180×180)</button>
+              <button class="btn btn-soft btn-sm" onclick="downloadAppIconPng(512, 'icon-512.png')">⬇️ Tải icon-512.png (512×512)</button>
+            </div>
+          </div>
+        </div>
+        <p class="helper"><strong>Hướng dẫn 3 bước:</strong> (1) Tải <code>apple-touch-icon.png</code> và <code>icon-512.png</code> lên GitHub <code>linhhaa-ops/nekohanzi</code> nằm <strong>cùng chỗ</strong> với <code>index.html</code> → (2) Chờ 1–2 phút → (3) Xóa lối tắt chữ "N" cũ trên iPhone rồi mở web bấm <strong>Chia sẻ → Thêm vào MH chính</strong>.</p>
+      </div>
+
       <!-- Gemini AI Section (Strictly Local) -->
       <div class="card-soft stack-sm">
         <strong style="font-size:14px;">✨ Gemini AI (lưu riêng trên thiết bị này)</strong>
@@ -1437,7 +1563,12 @@
     let writeCharIdx = 0;
     let writeRound = 1;
     let writeBlurred = false;
-    let peekActive = false;
+    let writeCharsPassed = {}; // { [hanzi]: { r1: { [ch]: stars }, r2: {}, r3: {} } }
+    let hwInstance = null;
+    let usingFallbackCanvas = false;
+    let hwMistakes = 0;
+    let hwStrokeDone = 0;
+    let hwStrokeTotal = 0;
     let strokes = [];
     let curStroke = [];
     let isDrawing = false;
@@ -1924,10 +2055,164 @@
       document.getElementById('set-gemini-key').value = localStorage.getItem(AI_KEY_STORAGE) || '';
       document.getElementById('set-gemini-model').value = localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash';
       renderSyncUI();
+      const previewCanvas = document.getElementById('app-icon-preview');
+      if (previewCanvas) drawAppIconCanvas(previewCanvas, 180);
       openModal('settings-modal');
       if (scrollTo === 'cloud') {
         document.getElementById('cloud-section').scrollIntoView({ behavior: 'smooth' });
       }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7B. MOBILE APP ICON CANVAS GENERATOR (Mèo Đi Tất -> Real PNG)
+    // -------------------------------------------------------------------------
+    function drawAppIconCanvas(canvas, size) {
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 180;
+      ctx.save();
+      ctx.scale(s, s);
+
+      // Soft matcha gradient background
+      const grad = ctx.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, '#5ea368');
+      grad.addColorStop(1, '#2d6a4f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 180, 180);
+
+      // Soft decorative cream circle
+      ctx.fillStyle = '#eaf4e7';
+      ctx.beginPath();
+      ctx.arc(90, 96, 68, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#1e3329';
+      ctx.stroke();
+
+      // Sparkles
+      ctx.fillStyle = '#fff8e7';
+      ctx.beginPath();
+      ctx.arc(32, 34, 4, 0, Math.PI * 2);
+      ctx.arc(148, 30, 5, 0, Math.PI * 2);
+      ctx.arc(152, 134, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ears
+      const drawEar = (p1, p2, p3, ip1, ip2, ip3) => {
+        ctx.fillStyle = '#f5b041';
+        ctx.beginPath();
+        ctx.moveTo(...p1); ctx.lineTo(...p2); ctx.lineTo(...p3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#1e3329';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        ctx.fillStyle = '#f2b5c4';
+        ctx.beginPath();
+        ctx.moveTo(...ip1); ctx.lineTo(...ip2); ctx.lineTo(...ip3);
+        ctx.closePath();
+        ctx.fill();
+      };
+      drawEar([44, 72], [52, 30], [78, 54], [52, 65], [55, 42], [70, 56]);
+      drawEar([136, 72], [128, 30], [102, 54], [128, 65], [125, 42], [110, 56]);
+
+      // Body / collar
+      ctx.fillStyle = '#fff8e7';
+      ctx.beginPath();
+      ctx.ellipse(90, 140, 34, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#1e3329';
+      ctx.stroke();
+
+      // White socks paws
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(62, 136, 20, 22, 8);
+      ctx.roundRect(98, 136, 20, 22, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = '#fff8e7';
+      ctx.beginPath();
+      ctx.ellipse(90, 96, 46, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 4.2;
+      ctx.strokeStyle = '#1e3329';
+      ctx.stroke();
+
+      // Matcha leaf hat / bow
+      ctx.fillStyle = '#3a7d5c';
+      ctx.beginPath();
+      ctx.ellipse(90, 58, 52, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(60, 56);
+      ctx.quadraticCurveTo(90, 24, 120, 56);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Sakura ribbon
+      ctx.fillStyle = '#f2b5c4';
+      ctx.beginPath();
+      ctx.moveTo(116, 46);
+      ctx.quadraticCurveTo(146, 24, 150, 42);
+      ctx.quadraticCurveTo(132, 52, 116, 46);
+      ctx.fill();
+      ctx.stroke();
+
+      // Eyes
+      ctx.fillStyle = '#1e3329';
+      ctx.beginPath();
+      ctx.arc(72, 95, 6.5, 0, Math.PI * 2);
+      ctx.arc(108, 95, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(74, 93, 2.2, 0, Math.PI * 2);
+      ctx.arc(110, 93, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Blush
+      ctx.fillStyle = 'rgba(242, 181, 196, 0.85)';
+      ctx.beginPath();
+      ctx.ellipse(58, 106, 8, 4.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(122, 106, 8, 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Smile
+      ctx.strokeStyle = '#1e3329';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(81, 106);
+      ctx.quadraticCurveTo(90, 115, 99, 106);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function downloadAppIconPng(size, filename) {
+      const off = document.createElement('canvas');
+      drawAppIconCanvas(off, size);
+      off.toBlob((blob) => {
+        if (!blob) return toast('Không thể tạo ảnh PNG.');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast(`✅ Đã tải ${filename}!`);
+      }, 'image/png');
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1989,59 +2274,73 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. TAB 1: KHO TỪ
+    // 8. TAB 1: KHO TỪ, DETAIL MODAL & AI WRITING CHECK
     // -------------------------------------------------------------------------
+    let deleteConfirmTimer = null;
+    let pendingDeleteId = null;
+
+    function safeJsArg(s) {
+      return encodeURIComponent(String(s ?? '')).replace(/'/g, '%27');
+    }
+
+    function setVocabFilter(filter) {
+      activeFilter = filter;
+      renderVocab();
+    }
+
     function renderVocab() {
+      const chipsEl = document.getElementById('lesson-chips');
+      const gridEl = document.getElementById('vocab-grid');
+      if (!chipsEl || !gridEl) return;
+
       const chips = [
         { id: 'ALL', label: `Tất cả (${state.words.length})` },
-        { id: 'DUE', label: '⏰ Cần ôn hôm nay' },
-        { id: 'UNWRITTEN', label: '✍️ Chưa xong 3 vòng' },
-        ...state.lessons.map(l => ({ id: l.id, label: l.name }))
+        ...state.lessons.map(l => ({
+          id: l.id,
+          label: `${l.name} (${state.words.filter(w => w.lessonId === l.id).length})`
+        }))
       ];
-      document.getElementById('lesson-chips').innerHTML = chips.map(c =>
-        `<button class="chip ${activeFilter === c.id ? 'active' : ''}" onclick="activeFilter='${escapeHtml(c.id)}';renderVocab()">${escapeHtml(c.label)}</button>`
+      chipsEl.innerHTML = chips.map(c =>
+        `<button class="chip ${activeFilter === c.id ? 'active' : ''}" onclick="setVocabFilter(decodeURIComponent('${safeJsArg(c.id)}'))">${escapeHtml(c.label)}</button>`
       ).join('');
 
-      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const now = Date.now();
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
       const filtered = state.words.filter(w => {
-        if (activeFilter === 'DUE' && (state.srs[w.id]?.nextReview || 0) > now) return false;
-        if (activeFilter === 'UNWRITTEN' && getWritingRounds(w.hanzi).length >= 3) return false;
-        if (!['ALL', 'DUE', 'UNWRITTEN'].includes(activeFilter) && w.lessonId !== activeFilter) return false;
+        if (activeFilter !== 'ALL' && w.lessonId !== activeFilter) return false;
         if (!q) return true;
-        return [w.hanzi, w.pinyin, w.hanViet, w.vi, w.english].some(x => (x || '').toLowerCase().includes(q));
+        return [w.hanzi, w.pinyin, w.hanViet, w.vi, w.english].some(field =>
+          String(field || '').toLowerCase().includes(q)
+        );
       });
 
-      const grid = document.getElementById('vocab-grid');
       if (!filtered.length) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);font-weight:700;">Chưa tìm thấy từ nào phù hợp.</div>`;
+        gridEl.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;padding:24px;"><div style="font-size:15px;font-weight:800;margin-bottom:4px;">Không tìm thấy từ phù hợp 🐾</div><div class="helper">Hãy thử đổi từ khóa tìm kiếm hoặc chọn bài học khác.</div></div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(w => {
+      gridEl.innerHTML = filtered.map(w => {
         const rounds = getWritingRounds(w.hanzi);
-        const srs = state.srs[w.id];
-        const mastered = srs && srs.interval >= 6;
+        const pills = [1, 2, 3].map(r =>
+          `<span class="r-pill ${rounds.includes(r) ? 'done' : ''}">V${r}</span>`
+        ).join('');
         return `
-          <div class="vocab-card" onclick="openDetailModal('${escapeHtml(w.id)}')">
+          <div class="vocab-card" onclick="openDetailModal(decodeURIComponent('${safeJsArg(w.id)}'))">
             <div class="row-between">
-              <div class="row">
-                <span class="vocab-hanzi cjk">${escapeHtml(w.hanzi)}</span>
-                <span class="vocab-pinyin">${escapeHtml(w.pinyin)}</span>
+              <div>
+                <div class="vocab-hanzi cjk">${escapeHtml(w.hanzi)}</div>
+                <div class="vocab-pinyin">${escapeHtml(w.pinyin || '')}</div>
               </div>
-              <button class="btn btn-blue btn-sm" onclick="event.stopPropagation();speakWord('${escapeHtml(w.hanzi)}')">🔊</button>
+              <button class="btn btn-blue btn-sm" onclick="event.stopPropagation();speakWord(decodeURIComponent('${safeJsArg(w.hanzi)}'))" title="Phát âm">🔊</button>
             </div>
             <div class="row">
               ${w.hanViet ? `<span class="badge badge-hv">${escapeHtml(w.hanViet)}</span>` : ''}
-              <span class="badge ${mastered ? 'badge-done' : 'badge-matcha'}">${mastered ? 'Đã thuộc' : (srs ? 'Đang ôn' : 'Từ mới')}</span>
+              <span class="badge badge-matcha">${escapeHtml(getLessonName(w.lessonId))}</span>
             </div>
-            <div class="vocab-vi">${escapeHtml(w.vi)}</div>
+            <div class="vocab-vi">${escapeHtml(w.vi || '')}</div>
             ${w.english ? `<div class="vocab-en">🇬🇧 ${escapeHtml(w.english)}</div>` : ''}
-            <div class="row-between" style="margin-top:auto;padding-top:4px;">
-              <span class="helper">${escapeHtml(getLessonName(w.lessonId))}</span>
-              <div class="round-pills">
-                ${[1, 2, 3].map(r => `<span class="r-pill ${rounds.includes(r) ? 'done' : ''}">V${r}</span>`).join('')}
-              </div>
+            <div class="row-between" style="margin-top:auto;padding-top:6px;">
+              <div class="round-pills">${pills}</div>
+              <span class="helper">${rounds.length >= 3 ? '🏆 Đã đạt' : `${rounds.length}/3 vòng`}</span>
             </div>
           </div>
         `;
@@ -2049,37 +2348,53 @@
     }
 
     function openDetailModal(id) {
-      const w = state.words.find(x => x.id === id);
+      const w = state.words.find(item => item.id === id);
       if (!w) return;
       activeDetailWord = w;
+      pendingDeleteId = null;
+      clearTimeout(deleteConfirmTimer);
+      const delBtn = document.querySelector('#detail-modal .btn-danger');
+      if (delBtn) delBtn.textContent = '🗑️ Xóa';
+
       document.getElementById('det-hanzi').textContent = w.hanzi;
-      document.getElementById('det-pinyin').textContent = w.pinyin;
-      document.getElementById('det-hv').textContent = w.hanViet || '';
-      document.getElementById('det-hv').classList.toggle('hidden', !w.hanViet);
-      document.getElementById('det-vi').textContent = w.vi;
-      document.getElementById('det-en').textContent = w.english ? `🇬🇧 ${w.english}` : '';
+      document.getElementById('det-pinyin').textContent = w.pinyin || '';
+      const hvEl = document.getElementById('det-hv');
+      hvEl.textContent = w.hanViet || '';
+      hvEl.classList.toggle('hidden', !w.hanViet);
+      document.getElementById('det-vi').textContent = w.vi || '';
+      const enEl = document.getElementById('det-en');
+      enEl.textContent = w.english ? `🇬🇧 ${w.english}` : '';
+      enEl.classList.toggle('hidden', !w.english);
 
-      document.getElementById('det-collocs').innerHTML = (w.collocations || []).map(c => `
-        <div class="card-soft" style="padding:9px 12px;">
-          <div class="row-between">
-            <strong class="cjk" style="font-size:16px;">${escapeHtml(c.cn)}</strong>
-            <span class="helper">${escapeHtml(c.pinyin)}</span>
-          </div>
-          <div style="font-size:13px;font-weight:700;">${escapeHtml(c.vi)} ${c.en ? `<span style="color:#1d4f8a;font-weight:600;">• ${escapeHtml(c.en)}</span>` : ''}</div>
-        </div>
-      `).join('') || `<div class="helper">Chưa có collocation.</div>`;
+      const collocsEl = document.getElementById('det-collocs');
+      collocsEl.innerHTML = (w.collocations && w.collocations.length)
+        ? w.collocations.map(c => `
+            <div class="card-soft row-between" style="padding:10px;">
+              <div>
+                <div class="cjk" style="font-weight:800;font-size:15px;">${escapeHtml(c.cn)}</div>
+                <div class="helper">${escapeHtml(c.pinyin || '')}</div>
+                <div style="font-size:13px;font-weight:700;">${escapeHtml(c.vi || '')}</div>
+                ${c.en ? `<div style="font-size:12px;color:#1d4f8a;">🇬🇧 ${escapeHtml(c.en)}</div>` : ''}
+              </div>
+              <button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(c.cn)}'))">🔊</button>
+            </div>
+          `).join('')
+        : `<div class="helper">Chưa có collocation cho từ này.</div>`;
 
-      document.getElementById('det-examples').innerHTML = (w.examples || []).map(e => `
-        <div class="card-soft" style="padding:10px 12px;">
-          <div class="row-between">
-            <strong class="cjk" style="font-size:15px;">${escapeHtml(e.cn)}</strong>
-            <button class="btn btn-blue btn-sm" onclick="speakWord('${escapeHtml(e.cn)}')">🔊</button>
-          </div>
-          <div class="helper">${escapeHtml(e.pinyin)}</div>
-          <div style="font-size:13px;font-weight:700;margin-top:2px;">${escapeHtml(e.vi)}</div>
-          ${e.en ? `<div style="font-size:12px;color:#1d4f8a;font-weight:600;">🇬🇧 ${escapeHtml(e.en)}</div>` : ''}
-        </div>
-      `).join('') || `<div class="helper">Chưa có câu ví dụ.</div>`;
+      const exEl = document.getElementById('det-examples');
+      exEl.innerHTML = (w.examples && w.examples.length)
+        ? w.examples.map(ex => `
+            <div class="card-soft" style="padding:10px;">
+              <div class="row-between">
+                <strong class="cjk" style="font-size:14px;">${escapeHtml(ex.cn)}</strong>
+                <button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(ex.cn)}'))">🔊</button>
+              </div>
+              <div class="helper" style="margin-top:2px;">${escapeHtml(ex.pinyin || '')}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${escapeHtml(ex.vi || '')}</div>
+              ${ex.en ? `<div style="font-size:12px;color:#1d4f8a;">🇬🇧 ${escapeHtml(ex.en)}</div>` : ''}
+            </div>
+          `).join('')
+        : `<div class="helper">Chưa có câu ví dụ cho từ này.</div>`;
 
       openModal('detail-modal');
     }
@@ -2100,31 +2415,118 @@
       closeModal('detail-modal');
       switchTab('add');
       setAddSubTab('manual');
-      document.getElementById('manual-heading').textContent = 'Chỉnh sửa từ vựng';
+      document.getElementById('manual-heading').textContent = `Chỉnh sửa từ: ${w.hanzi}`;
       document.getElementById('edit-word-id').value = w.id;
-      document.getElementById('f-hanzi').value = w.hanzi;
-      document.getElementById('f-pinyin').value = w.pinyin;
+      document.getElementById('f-hanzi').value = w.hanzi || '';
+      document.getElementById('f-pinyin').value = w.pinyin || '';
       document.getElementById('f-hanviet').value = w.hanViet || '';
       document.getElementById('f-lesson').value = w.lessonId || state.lessons[0]?.id || 'l1';
-      document.getElementById('f-vi').value = w.vi;
+      document.getElementById('f-vi').value = w.vi || '';
       document.getElementById('f-en').value = w.english || '';
-      document.getElementById('f-collocs').value = (w.collocations || []).map(c => `${c.cn} | ${c.pinyin} | ${c.vi} | ${c.en || ''}`).join('\n');
-      document.getElementById('f-examples').value = (w.examples || []).map(e => `${e.cn} | ${e.pinyin} | ${e.vi} | ${e.en || ''}`).join('\n');
+      document.getElementById('f-collocs').value = (w.collocations || []).map(c => `${c.cn || ''} | ${c.pinyin || ''} | ${c.vi || ''} | ${c.en || ''}`).join('\n');
+      document.getElementById('f-examples').value = (w.examples || []).map(e => `${e.cn || ''} | ${e.pinyin || ''} | ${e.vi || ''} | ${e.en || ''}`).join('\n');
     }
 
     function deleteFromDetail() {
       if (!activeDetailWord) return;
-      state.words = state.words.filter(x => x.id !== activeDetailWord.id);
+      const targetId = activeDetailWord.id;
+      const delBtn = document.querySelector('#detail-modal .btn-danger');
+      if (pendingDeleteId !== targetId) {
+        pendingDeleteId = targetId;
+        if (delBtn) delBtn.textContent = '⚠️ Bấm lần nữa để xóa';
+        clearTimeout(deleteConfirmTimer);
+        deleteConfirmTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          if (delBtn) delBtn.textContent = '🗑️ Xóa';
+        }, 3500);
+        return;
+      }
+      clearTimeout(deleteConfirmTimer);
+      pendingDeleteId = null;
+      if (delBtn) delBtn.textContent = '🗑️ Xóa';
+      const removedHanzi = activeDetailWord.hanzi;
+      state.words = state.words.filter(w => w.id !== targetId);
+      delete state.srs[targetId];
       markStateDirty(false);
       closeModal('detail-modal');
       renderVocab();
-      toast('Đã xóa từ vựng.');
+      toast(`Đã xóa từ "${removedHanzi}".`);
+    }
+
+    async function checkWritingWithAI() {
+      const w = getCurrentWriteWord();
+      if (!w) return;
+      const ch = Array.from(w.hanzi)[writeCharIdx] || w.hanzi[0];
+      const box = document.getElementById('w-ai-feedback');
+      const btn = document.getElementById('w-ai-check-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang phân tích...';
+      box.classList.remove('hidden');
+      box.innerHTML = '⏳ Mèo Đi Tất đang xem chữ viết và chuẩn bị gợi ý nhớ nét...';
+
+      try {
+        let parts;
+        if (usingFallbackCanvas && strokes.length) {
+          const dataUrl = writeCanvas.toDataURL('image/png');
+          const b64 = dataUrl.split(',')[1];
+          parts = [
+            { text: `Đây là ảnh chữ Hán người dùng viết tay cho chữ "${ch}" (trong từ "${w.hanzi}" - ${w.hanViet || w.pinyin} - ${w.vi}). Hãy nhận xét ngắn gọn bằng tiếng Việt (3–4 dòng): tỷ lệ, nét dễ sai, thứ tự nét cần chú ý và 1 mẹo nhớ nhanh.` },
+            { inlineData: { mimeType: 'image/png', data: b64 } }
+          ];
+        } else {
+          parts = [
+            { text: `Người dùng đang luyện viết chữ "${ch}" (trong từ HSK 5 "${w.hanzi}" • Hán Việt: ${w.hanViet || ''} • nghĩa: ${w.vi}) ở Vòng ${writeRound}/3. Tiến độ hiện tại: ${hwStrokeDone}/${hwStrokeTotal || '?'} nét, số lần sai nét: ${hwMistakes}. Hãy viết nhận xét động viên + hướng dẫn thứ tự nét quan trọng + 1 mẹo chiết tự/liên tưởng ngắn gọn bằng tiếng Việt (tối đa 5 dòng).` }
+          ];
+        }
+        const reply = await callGemini(parts);
+        box.innerHTML = `<strong>✨ Nhận xét của Mèo AI cho chữ "${escapeHtml(ch)}":</strong><div style="margin-top:6px;white-space:pre-line;line-height:1.5;">${escapeHtml(reply)}</div>`;
+      } catch (e) {
+        box.innerHTML = `<span style="color:var(--danger);font-weight:700;">⚠️ ${escapeHtml(e.message)}</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AI nhận xét';
+      }
     }
 
     // -------------------------------------------------------------------------
-    // 9. TAB 2: LUYỆN VIẾT 3 VÒNG (TIANGEZI CANVAS)
+    // 9. TAB 2: STRICT 3-ROUND WRITING VALIDATION (HanziWriter + Pixel Fallback)
     // -------------------------------------------------------------------------
     function getCurrentWriteWord() { return writeList[writeWordIdx] || state.words[0]; }
+
+    function getCharPassMap(hanzi, round) {
+      if (!writeCharsPassed[hanzi]) writeCharsPassed[hanzi] = { 1: {}, 2: {}, 3: {} };
+      return writeCharsPassed[hanzi][round] || {};
+    }
+
+    function isRoundAllPassed(word, round) {
+      if (!word) return false;
+      const savedRounds = getWritingRounds(word.hanzi);
+      if (savedRounds.includes(round)) return true;
+      const passMap = getCharPassMap(word.hanzi, round);
+      return Array.from(word.hanzi).every(ch => !!passMap[ch]);
+    }
+
+    function setWriteStatusMsg(text, kind = '') {
+      const el = document.getElementById('write-status-msg');
+      el.textContent = text;
+      el.className = 'write-status-msg' + (kind ? ' ' + kind : '');
+    }
+
+    function flashCanvasWrap(kind) {
+      const wrap = document.getElementById('write-canvas-wrap');
+      wrap.classList.remove('flash-mistake', 'flash-pass');
+      void wrap.offsetWidth;
+      wrap.classList.add(kind === 'ok' ? 'flash-pass' : 'flash-mistake');
+      setTimeout(() => wrap.classList.remove('flash-mistake', 'flash-pass'), 480);
+    }
+
+    function updateWriteMetrics() {
+      document.getElementById('wm-strokes').textContent = usingFallbackCanvas
+        ? `Nét vẽ: ${strokes.length}`
+        : `Nét: ${hwStrokeDone} / ${hwStrokeTotal || '—'}`;
+      document.getElementById('wm-mistakes').textContent = `Lỗi: ${hwMistakes}`;
+      document.getElementById('wm-engine').textContent = usingFallbackCanvas ? 'Chế độ Fallback' : 'HanziWriter Strict';
+    }
 
     function rebuildWriteList() {
       const f = document.getElementById('write-filter').value;
@@ -2134,9 +2536,10 @@
       if (!writeList.length) writeList = [...state.words];
       if (writeWordIdx >= writeList.length) writeWordIdx = 0;
 
-      document.getElementById('write-word-select').innerHTML = writeList.map(w =>
-        `<option value="${escapeHtml(w.id)}">${escapeHtml(w.hanzi)} (${escapeHtml(w.hanViet || w.pinyin)})</option>`
-      ).join('');
+      document.getElementById('write-word-select').innerHTML = writeList.map(w => {
+        const done = getWritingRounds(w.hanzi).length >= 3 ? ' 🏆' : '';
+        return `<option value="${escapeHtml(w.id)}">${escapeHtml(w.hanzi)} (${escapeHtml(w.hanViet || w.pinyin)})${done}</option>`;
+      }).join('');
       const cur = getCurrentWriteWord();
       if (cur) document.getElementById('write-word-select').value = cur.id;
       renderWriteWord();
@@ -2144,15 +2547,20 @@
 
     function selectWriteWordById(id) {
       const i = writeList.findIndex(w => w.id === id);
-      if (i >= 0) { writeWordIdx = i; writeCharIdx = 0; clearCanvas(); renderWriteWord(); }
+      if (i >= 0) {
+        writeWordIdx = i;
+        writeCharIdx = 0;
+        writeRound = 1;
+        renderWriteWord();
+      }
     }
 
     function stepWriteWord(delta) {
       if (!writeList.length) return;
       writeWordIdx = (writeWordIdx + delta + writeList.length) % writeList.length;
       writeCharIdx = 0;
+      writeRound = 1;
       document.getElementById('write-word-select').value = writeList[writeWordIdx].id;
-      clearCanvas();
       renderWriteWord();
     }
 
@@ -2163,24 +2571,51 @@
       document.getElementById('w-hv').classList.toggle('hidden', !w.hanViet);
       const hzEl = document.getElementById('w-hanzi');
       hzEl.textContent = w.hanzi;
-      hzEl.classList.toggle('blur-text', writeBlurred);
+      hzEl.classList.toggle('blur-text', writeBlurred || writeRound === 3);
       document.getElementById('w-pinyin').textContent = w.pinyin;
       document.getElementById('w-vi').textContent = w.vi;
       document.getElementById('w-en').textContent = w.english ? `🇬🇧 ${w.english}` : '';
 
       const chars = Array.from(w.hanzi);
-      document.getElementById('w-char-selector').innerHTML = chars.length > 1
-        ? chars.map((ch, i) => `<button class="char-btn cjk ${i === writeCharIdx ? 'active' : ''}" onclick="writeCharIdx=${i};clearCanvas();renderWriteWord()">${writeBlurred ? '?' : escapeHtml(ch)}</button>`).join('')
-        : '';
+      const passMap = getCharPassMap(w.hanzi, writeRound);
+      document.getElementById('w-char-selector').innerHTML = chars.map((ch, i) => {
+        const passed = !!passMap[ch] || getWritingRounds(w.hanzi).includes(writeRound);
+        const labelChar = (writeBlurred || writeRound === 3) && !passed ? '?' : ch;
+        return `<button class="char-btn cjk ${i === writeCharIdx ? 'active' : ''} ${passed ? 'passed' : ''}" onclick="writeCharIdx=${i};renderWriteWord()">${escapeHtml(labelChar)}<span class="c-status">${passed ? '✓' : '•'}</span></button>`;
+      }).join('');
 
-      const doneRounds = getWritingRounds(w.hanzi);
-      [1, 2, 3].forEach(r => {
-        const el = document.getElementById('rt-' + r);
-        el.classList.toggle('active', r === writeRound);
-        el.classList.toggle('done', doneRounds.includes(r) && r !== writeRound);
-      });
-      document.getElementById('w-complete-btn').textContent = `✓ Hoàn thành Vòng ${writeRound}`;
-      redrawCanvas();
+      const r1Done = isRoundAllPassed(w, 1);
+      const r2Done = isRoundAllPassed(w, 2);
+      const r3Done = isRoundAllPassed(w, 3);
+
+      const rt1 = document.getElementById('rt-1');
+      const rt2 = document.getElementById('rt-2');
+      const rt3 = document.getElementById('rt-3');
+
+      rt1.textContent = r1Done ? 'Vòng 1: Đã đạt ✓' : 'Vòng 1: Tô đúng nét';
+      rt1.className = 'round-tab' + (writeRound === 1 ? ' active' : (r1Done ? ' done' : ''));
+
+      rt2.textContent = r1Done ? (r2Done ? 'Vòng 2: Đã đạt ✓' : 'Vòng 2: Tự nhớ') : '🔒 Vòng 2: Tự nhớ';
+      rt2.className = 'round-tab' + (writeRound === 2 ? ' active' : (!r1Done ? ' locked' : (r2Done ? ' done' : '')));
+
+      rt3.textContent = r2Done ? (r3Done ? 'Vòng 3: Đã đạt ✓' : 'Vòng 3: Viết mù') : '🔒 Vòng 3: Viết mù';
+      rt3.className = 'round-tab' + (writeRound === 3 ? ' active' : (!r2Done ? ' locked' : (r3Done ? ' done' : '')));
+
+      const curRoundPassed = isRoundAllPassed(w, writeRound);
+      const nextBtn = document.getElementById('w-complete-btn');
+      nextBtn.disabled = !curRoundPassed;
+      if (!curRoundPassed) {
+        nextBtn.textContent = writeRound < 3
+          ? `🔒 Hãy viết đúng tất cả chữ để sang Vòng ${writeRound + 1}`
+          : '🔒 Hãy viết đúng tất cả chữ để hoàn tất Vòng 3';
+      } else {
+        nextBtn.textContent = writeRound < 3
+          ? `✓ Sang Vòng ${writeRound + 1} →`
+          : '🏆 Hoàn tất từ này (3/3 vòng)! Sang từ tiếp →';
+      }
+
+      document.getElementById('w-animate-btn').textContent = writeRound === 1 ? '▶ Xem nét mẫu' : '▶ Xem mẫu (sẽ reset chữ)';
+      loadActiveCharacterQuiz();
     }
 
     function toggleWriteBlur() {
@@ -2190,15 +2625,171 @@
     }
 
     function setWriteRound(r) {
+      const w = getCurrentWriteWord();
+      if (!w) return;
+      if (r === 2 && !isRoundAllPassed(w, 1)) {
+        const el = document.getElementById('rt-2');
+        el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+        toast('🔒 Hãy viết đúng tất cả chữ ở Vòng 1 để mở khóa Vòng 2!');
+        return;
+      }
+      if (r === 3 && !isRoundAllPassed(w, 2)) {
+        const el = document.getElementById('rt-3');
+        el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+        toast('🔒 Hãy viết đúng tất cả chữ ở Vòng 2 để mở khóa Vòng 3!');
+        return;
+      }
       writeRound = r;
-      peekActive = false;
-      clearCanvas();
+      writeCharIdx = 0;
       renderWriteWord();
     }
 
-    function peekTemplate() {
-      peekActive = !peekActive;
-      redrawCanvas();
+    function getCanvasSizePx() {
+      const wrap = document.getElementById('write-canvas-wrap');
+      return Math.max(220, Math.round(wrap.getBoundingClientRect().width || 280));
+    }
+
+    function loadActiveCharacterQuiz() {
+      const w = getCurrentWriteWord();
+      if (!w) return;
+      const ch = Array.from(w.hanzi)[writeCharIdx] || w.hanzi[0];
+      hwMistakes = 0;
+      hwStrokeDone = 0;
+      hwStrokeTotal = 0;
+      strokes = [];
+      curStroke = [];
+      document.getElementById('w-ai-feedback').classList.add('hidden');
+
+      const hwTarget = document.getElementById('hanzi-writer-target');
+      hwTarget.innerHTML = '';
+
+      if (typeof HanziWriter !== 'undefined') {
+        usingFallbackCanvas = false;
+        hwTarget.classList.remove('hidden');
+        document.getElementById('write-canvas').classList.add('hidden');
+        document.getElementById('w-check-fallback-btn').classList.add('hidden');
+        document.getElementById('w-undo-btn').classList.add('hidden');
+
+        const size = getCanvasSizePx();
+        const showOutline = writeRound === 1;
+        const showHintAfterMisses = writeRound === 1 ? 2 : (writeRound === 2 ? 3 : false);
+        const leniency = writeRound === 2 ? 1.05 : 1.0;
+
+        try {
+          hwInstance = HanziWriter.create(hwTarget, ch, {
+            width: size,
+            height: size,
+            padding: Math.round(size * 0.08),
+            showOutline,
+            showCharacter: false,
+            strokeColor: '#2d6a4f',
+            drawingColor: '#2d6a4f',
+            outlineColor: '#c9dcca',
+            highlightColor: '#e07a5f',
+            drawingWidth: 16,
+            onLoadCharDataSuccess: (data) => {
+              hwStrokeTotal = (data && data.strokes) ? data.strokes.length : 0;
+              updateWriteMetrics();
+            },
+            onLoadCharDataError: () => {
+              activateFallbackCanvas(ch);
+            }
+          });
+          setWriteStatusMsg(
+            writeRound === 1
+              ? `Vòng 1: Tô đúng thứ tự nét chữ "${ch}" theo nét mờ.`
+              : (writeRound === 2 ? `Vòng 2: Tự nhớ và viết đúng chữ "${ch}" (ẩn nét mẫu).` : `Vòng 3: Viết mù hoàn toàn, không gợi ý!`)
+          );
+          updateWriteMetrics();
+          hwInstance.quiz({
+            markStrokeCorrectAfterMisses: false,
+            showHintAfterMisses,
+            leniency,
+            onCorrectStroke: (data) => {
+              hwStrokeDone = (data.strokeNum || 0) + 1;
+              if (data.totalStrokes) hwStrokeTotal = data.totalStrokes;
+              updateWriteMetrics();
+              setWriteStatusMsg(`Đúng nét thứ ${hwStrokeDone}! Tiếp tục nhé ✨`, 'ok');
+            },
+            onMistake: (data) => {
+              hwMistakes++;
+              updateWriteMetrics();
+              flashCanvasWrap('err');
+              setWriteStatusMsg(`Sai nét hoặc sai thứ tự! Viết lại nét thứ ${(data.strokeNum || 0) + 1} nhé.`, 'err');
+            },
+            onComplete: () => {
+              handleCharPassed(w, ch);
+            }
+          });
+          return;
+        } catch (e) {
+          activateFallbackCanvas(ch);
+          return;
+        }
+      }
+      activateFallbackCanvas(ch);
+    }
+
+    function activateFallbackCanvas(ch) {
+      usingFallbackCanvas = true;
+      hwInstance = null;
+      document.getElementById('hanzi-writer-target').classList.add('hidden');
+      document.getElementById('write-canvas').classList.remove('hidden');
+      document.getElementById('w-check-fallback-btn').classList.remove('hidden');
+      document.getElementById('w-undo-btn').classList.remove('hidden');
+      resizeWriteCanvas();
+      setWriteStatusMsg(`Chế độ ngoại tuyến: hãy viết chữ "${ch}" rồi bấm "✓ Chấm điểm nét".`);
+      updateWriteMetrics();
+    }
+
+    function handleCharPassed(word, ch) {
+      const stars = hwMistakes <= 1 ? '★★★' : (hwMistakes <= 3 ? '★★' : '★');
+      if (!writeCharsPassed[word.hanzi]) writeCharsPassed[word.hanzi] = { 1: {}, 2: {}, 3: {} };
+      writeCharsPassed[word.hanzi][writeRound][ch] = stars;
+      flashCanvasWrap('ok');
+      setWriteStatusMsg(`Tuyệt vời! Đã viết đúng chữ "${ch}" (${stars}) 🎉`, 'ok');
+      toast(`✓ Đạt chữ "${ch}" ${stars}`);
+
+      const chars = Array.from(word.hanzi);
+      const allPassedNow = chars.every(c => !!writeCharsPassed[word.hanzi][writeRound][c]);
+
+      if (allPassedNow) {
+        const prev = getWritingRounds(word.hanzi);
+        const updated = Array.from(new Set([...prev, writeRound])).sort();
+        state.writingProgress[word.hanzi] = { rounds: updated, updatedAt: Date.now() };
+        markStateDirty(true);
+        toast(writeRound < 3 ? `🎉 Đã mở khóa Vòng ${writeRound + 1}!` : `🏆 Xuất sắc! Đã thuộc viết 3/3 vòng từ "${word.hanzi}"!`);
+      }
+
+      renderWriteWord();
+      if (!allPassedNow) {
+        const nextIdx = chars.findIndex(c => !writeCharsPassed[word.hanzi][writeRound][c]);
+        if (nextIdx >= 0) {
+          setTimeout(() => { writeCharIdx = nextIdx; renderWriteWord(); }, 650);
+        }
+      }
+    }
+
+    function animateCurrentChar() {
+      const w = getCurrentWriteWord();
+      if (!w) return;
+      if (usingFallbackCanvas) {
+        setWriteStatusMsg('Hãy viết chữ mẫu rồi bấm "✓ Chấm điểm nét".');
+        return;
+      }
+      if (!hwInstance) return;
+      if (writeRound >= 2) {
+        toast('Đã xem mẫu — nét chữ hiện tại được đặt lại từ đầu!');
+      }
+      hwInstance.animateCharacter({
+        onComplete: () => {
+          if (writeRound >= 2) loadActiveCharacterQuiz();
+        }
+      });
+    }
+
+    function resetCurrentCharQuiz() {
+      loadActiveCharacterQuiz();
     }
 
     const writeCanvas = document.getElementById('write-canvas');
@@ -2215,7 +2806,10 @@
     }
 
     window.addEventListener('resize', () => {
-      if (!document.getElementById('tab-write').classList.contains('hidden')) resizeWriteCanvas();
+      if (!document.getElementById('tab-write').classList.contains('hidden')) {
+        if (usingFallbackCanvas) resizeWriteCanvas();
+        else loadActiveCharacterQuiz();
+      }
     });
 
     function redrawCanvas() {
@@ -2224,25 +2818,11 @@
       if (!w || !h) return;
       wCtx.clearRect(0, 0, w, h);
 
-      // Tiangezi grid
-      wCtx.save();
-      wCtx.strokeStyle = 'rgba(103, 168, 76, 0.4)';
-      wCtx.lineWidth = 1.2;
-      wCtx.setLineDash([6, 6]);
-      wCtx.beginPath();
-      wCtx.moveTo(w / 2, 0); wCtx.lineTo(w / 2, h);
-      wCtx.moveTo(0, h / 2); wCtx.lineTo(w, h / 2);
-      wCtx.moveTo(0, 0); wCtx.lineTo(w, h);
-      wCtx.moveTo(w, 0); wCtx.lineTo(0, h);
-      wCtx.stroke();
-      wCtx.restore();
-
-      // Watermark guide in Round 1 or when peeking
       const word = getCurrentWriteWord();
       const ch = word ? (Array.from(word.hanzi)[writeCharIdx] || word.hanzi[0]) : '';
-      if (ch && (writeRound === 1 || peekActive)) {
+      if (ch && writeRound === 1) {
         wCtx.save();
-        wCtx.fillStyle = peekActive ? 'rgba(212, 148, 0, 0.35)' : 'rgba(33, 61, 36, 0.18)';
+        wCtx.fillStyle = 'rgba(45, 106, 79, 0.2)';
         wCtx.font = `700 ${Math.round(w * 0.72)}px 'PingFang SC', 'Microsoft YaHei', sans-serif`;
         wCtx.textAlign = 'center';
         wCtx.textBaseline = 'middle';
@@ -2250,10 +2830,9 @@
         wCtx.restore();
       }
 
-      // User strokes
       wCtx.save();
-      wCtx.strokeStyle = '#213d24';
-      wCtx.lineWidth = Math.max(6, w * 0.032);
+      wCtx.strokeStyle = '#2d6a4f';
+      wCtx.lineWidth = Math.max(8, w * 0.04);
       wCtx.lineCap = 'round';
       wCtx.lineJoin = 'round';
       [...strokes, curStroke].forEach(st => {
@@ -2265,6 +2844,72 @@
         wCtx.stroke();
       });
       wCtx.restore();
+    }
+
+    function gradeFallbackCanvas() {
+      if (!strokes.length) return setWriteStatusMsg('Hãy viết chữ lên ô trước nhé!', 'err');
+      const word = getCurrentWriteWord();
+      const ch = Array.from(word.hanzi)[writeCharIdx] || word.hanzi[0];
+      const N = 120;
+      const r = writeCanvas.getBoundingClientRect();
+
+      const tC = document.createElement('canvas'); tC.width = N; tC.height = N;
+      const tCtx = tC.getContext('2d');
+      tCtx.fillStyle = '#000';
+      tCtx.font = `700 ${Math.round(N * 0.74)}px 'PingFang SC', 'Microsoft YaHei', sans-serif`;
+      tCtx.textAlign = 'center'; tCtx.textBaseline = 'middle';
+      tCtx.fillText(ch, N / 2, N / 2 + N * 0.04);
+
+      const uC = document.createElement('canvas'); uC.width = N; uC.height = N;
+      const uCtx = uC.getContext('2d');
+      uCtx.strokeStyle = '#000'; uCtx.lineWidth = 7; uCtx.lineCap = 'round'; uCtx.lineJoin = 'round';
+      strokes.forEach(st => {
+        if (!st.length) return;
+        uCtx.beginPath();
+        uCtx.moveTo(st[0].x / r.width * N, st[0].y / r.height * N);
+        for (let i = 1; i < st.length; i++) uCtx.lineTo(st[i].x / r.width * N, st[i].y / r.height * N);
+        uCtx.stroke();
+      });
+
+      const tData = tCtx.getImageData(0, 0, N, N).data;
+      const uData = uCtx.getImageData(0, 0, N, N).data;
+      let tTotal = 0, uTotal = 0, hitTarget = 0, hitUser = 0;
+
+      const hasInk = (arr, x, y, rad) => {
+        for (let dy = -rad; dy <= rad; dy++) {
+          for (let dx = -rad; dx <= rad; dx++) {
+            const nx = x + dx, ny = y + dy;
+            if (nx >= 0 && nx < N && ny >= 0 && ny < N && arr[(ny * N + nx) * 4 + 3] > 60) return true;
+          }
+        }
+        return false;
+      };
+
+      for (let y = 0; y < N; y++) {
+        for (let x = 0; x < N; x++) {
+          const idx = (y * N + x) * 4 + 3;
+          const isT = tData[idx] > 60;
+          const isU = uData[idx] > 60;
+          if (isT) { tTotal++; if (hasInk(uData, x, y, 3)) hitTarget++; }
+          if (isU) { uTotal++; if (hasInk(tData, x, y, 3)) hitUser++; }
+        }
+      }
+
+      if (uTotal < N * N * 0.02) {
+        return setWriteStatusMsg('Nét vẽ quá ít! Hãy viết đầy đủ chữ Hán nhé.', 'err');
+      }
+      const cov = tTotal ? Math.round((hitTarget / tTotal) * 100) : 0;
+      const prec = uTotal ? Math.round((hitUser / uTotal) * 100) : 0;
+      const gate = writeRound === 1 ? { c: 62, p: 48 } : (writeRound === 2 ? { c: 50, p: 40 } : { c: 45, p: 36 });
+
+      if (cov >= gate.c && prec >= gate.p) {
+        handleCharPassed(word, ch);
+      } else {
+        hwMistakes++;
+        updateWriteMetrics();
+        flashCanvasWrap('err');
+        setWriteStatusMsg(`Chưa đạt (Phủ ${cov}% / cần ${gate.c}%, Chính xác ${prec}% / cần ${gate.p}%). Hãy viết lại gọn hơn!`, 'err');
+      }
     }
 
     function getCanvasPt(e) {
@@ -2290,11 +2935,12 @@
       isDrawing = false;
       if (curStroke.length) strokes.push(curStroke);
       curStroke = [];
+      updateWriteMetrics();
       redrawCanvas();
     });
     writeCanvas.addEventListener('pointercancel', () => { isDrawing = false; curStroke = []; });
 
-    function undoStroke() { strokes.pop(); redrawCanvas(); }
+    function undoStroke() { strokes.pop(); updateWriteMetrics(); redrawCanvas(); }
     function clearCanvas() {
       strokes = []; curStroke = [];
       document.getElementById('w-ai-feedback').classList.add('hidden');
@@ -2304,51 +2950,17 @@
     function completeWriteRound() {
       const w = getCurrentWriteWord();
       if (!w) return;
-      const cur = state.writingProgress[w.hanzi]?.rounds || [];
-      const updated = Array.from(new Set([...cur, writeRound])).sort();
-      state.writingProgress[w.hanzi] = { rounds: updated, updatedAt: Date.now() };
-      markStateDirty(true);
-      toast(`🎉 Đã hoàn thành Vòng ${writeRound} cho từ "${w.hanzi}"!`);
-      clearCanvas();
+      if (!isRoundAllPassed(w, writeRound)) {
+        toast(`🔒 Hãy viết đúng tất cả chữ ở Vòng ${writeRound} trước nhé!`);
+        return;
+      }
       if (writeRound < 3) {
         writeRound++;
+        writeCharIdx = 0;
+        renderWriteWord();
       } else {
         writeRound = 1;
         stepWriteWord(1);
-        return;
-      }
-      renderWriteWord();
-    }
-
-    async function checkWritingWithAI() {
-      if (!strokes.length) return toast('Hãy viết chữ lên khung trước nhé!');
-      const w = getCurrentWriteWord();
-      const ch = Array.from(w.hanzi)[writeCharIdx] || w.hanzi[0];
-      const box = document.getElementById('w-ai-feedback');
-      box.classList.remove('hidden');
-      box.textContent = '⏳ Mèo đang chấm nét chữ...';
-      try {
-        const off = document.createElement('canvas');
-        off.width = 260; off.height = 260;
-        const octx = off.getContext('2d');
-        octx.fillStyle = '#ffffff'; octx.fillRect(0, 0, 260, 260);
-        const r = writeCanvas.getBoundingClientRect();
-        octx.strokeStyle = '#000000'; octx.lineWidth = 10; octx.lineCap = 'round'; octx.lineJoin = 'round';
-        strokes.forEach(st => {
-          if (!st.length) return;
-          octx.beginPath();
-          octx.moveTo(st[0].x / r.width * 260, st[0].y / r.height * 260);
-          for (let i = 1; i < st.length; i++) octx.lineTo(st[i].x / r.width * 260, st[i].y / r.height * 260);
-          octx.stroke();
-        });
-        const b64 = off.toDataURL('image/png').split(',')[1];
-        const res = await callGemini([
-          { text: `Nhận xét ngắn gọn bằng tiếng Việt (tối đa 2 câu) về nét chữ Hán viết tay trong ảnh so với chữ mục tiêu "${ch}". Cho biết viết đúng mặt chữ chưa và 1 mẹo nhỏ nếu cần.` },
-          { inlineData: { mimeType: 'image/png', data: b64 } }
-        ]);
-        box.textContent = '🐾 ' + res;
-      } catch (e) {
-        box.textContent = '⚠️ ' + e.message;
       }
     }
 
