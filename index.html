@@ -1049,6 +1049,7 @@
                 <div id="fc-back-vi" style="font-size:16px;font-weight:800;margin-bottom:2px;"></div>
                 <div id="fc-back-en" style="font-size:13px;font-weight:700;color:#1d4f8a;margin-bottom:10px;"></div>
                 <div class="divider"></div>
+                <div id="fc-back-collocs" class="hidden card-soft" style="padding:10px;font-size:12px;margin-bottom:8px;"></div>
                 <div id="fc-back-example" class="card-soft" style="padding:10px;font-size:13px;"></div>
               </div>
               <div style="text-align:right;margin-top:10px;">
@@ -1108,8 +1109,9 @@
     <section id="tab-add" class="hidden stack">
       <div class="row">
         <button id="as-manual" class="btn btn-primary btn-sm" onclick="setAddSubTab('manual')">✍️ Thủ công</button>
-        <button id="as-bulk" class="btn btn-white btn-sm" onclick="setAddSubTab('bulk')">✨ Nhập danh sách AI</button>
-        <button id="as-ocr" class="btn btn-white btn-sm" onclick="setAddSubTab('ocr')">📷 Chụp ảnh OCR</button>
+        <button id="as-quizlet" class="btn btn-amber btn-sm" onclick="setAddSubTab('quizlet')">📋 Nhập Quizlet (0đ)</button>
+        <button id="as-bulk" class="btn btn-white btn-sm" onclick="setAddSubTab('bulk')">✨ Nhập AI (API)</button>
+        <button id="as-ocr" class="btn btn-white btn-sm" onclick="setAddSubTab('ocr')">📷 Quét ảnh OCR</button>
       </div>
 
       <!-- Manual -->
@@ -1166,8 +1168,82 @@
         <button class="btn btn-primary btn-block" onclick="saveManualWord()">💾 Lưu từ vựng</button>
       </div>
 
+      <!-- Quizlet 0đ Importer (No API Key Needed) -->
+      <div id="add-quizlet" class="hidden card stack">
+        <div class="row-between">
+          <div>
+            <h3 style="font-size:16px;font-weight:800;">📋 Nhập nhanh theo mẫu Quizlet (0đ • Không cần API Key)</h3>
+            <p class="helper">Hỗ trợ nạp 90–100+ từ/bài bằng AI ngoài miễn phí (ChatGPT / Gemini web). Tự tạo vòng luyện viết khóa nét bằng HanziWriter.</p>
+          </div>
+          <span class="badge badge-matcha">Khuyên dùng</span>
+        </div>
+
+        <!-- Step 1: Prompt mẫu -->
+        <div class="card-soft stack-sm">
+          <div class="row-between">
+            <strong style="font-size:13px;">Bước 1: Copy Prompt mẫu gửi cho AI ngoài</strong>
+            <div class="row">
+              <button class="btn btn-primary btn-xs" onclick="copyQuizletPrompt('list')">📋 Copy Prompt danh sách từ</button>
+              <button class="btn btn-blue btn-xs" onclick="copyQuizletPrompt('image')">📋 Copy Prompt cho ảnh sách/vở</button>
+            </div>
+          </div>
+          <pre id="quizlet-prompt-preview" style="max-height:220px;overflow-y:auto;white-space:pre-wrap;font-size:12px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;"></pre>
+        </div>
+
+        <!-- Step 2: Dán nội dung hoặc Tải file .txt -->
+        <div class="stack-sm">
+          <div class="row-between">
+            <strong style="font-size:13px;">Bước 2: Dán nội dung hoặc tải file .txt / .md</strong>
+            <div class="row">
+              <label class="btn btn-soft btn-xs" style="cursor:pointer;">
+                📂 Tải file .txt
+                <input type="file" id="quizlet-file" accept=".txt,.md,text/plain" class="hidden" onchange="handleQuizletFile(event)">
+              </label>
+              <label class="row" style="gap:5px;font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="quizlet-append" style="width:15px;height:15px;">
+                Nối thêm vào cuối ô dán
+              </label>
+            </div>
+          </div>
+          <textarea id="quizlet-input" class="textarea cjk" style="min-height:170px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;" placeholder="某时(n)=(/mǒushí/)&#10;(Mỗ Thời)&#10;Lúc nào đó, một thời điểm nào đó&#10;Sometime, at a certain time&#10;CL: 在某时 (vào lúc nào đó); 某时某刻 (một lúc nào đó)&#10;VD: 我们计划在下周的某时举行一次项目会议。 (Chúng tôi dự định tổ chức một cuộc họp dự án vào lúc nào đó trong tuần tới.)+"></textarea>
+          <p class="helper">✍️ Tương thích cả mẫu Quizlet cũ (chưa có dòng <code>CL:</code>) lẫn mẫu mới có <code>CL:</code>. Không cần dữ liệu nét viết — app tự tách chữ Hán (bỏ <code>(n)</code>, <code>(v)</code>...) để HanziWriter tạo vòng luyện viết khóa nét tự động!</p>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="label">Lưu vào thư mục</label>
+            <div class="row" style="flex-wrap:nowrap;">
+              <select id="quizlet-folder" class="select"></select>
+              <button class="btn btn-soft btn-sm" style="white-space:nowrap;" onclick="openQuickFolderModal(null, 'quizlet-folder')">+ Tạo nhanh</button>
+            </div>
+          </div>
+          <div>
+            <label class="label">Khi gặp từ đã có trong kho</label>
+            <select id="quizlet-dup-mode" class="select" onchange="if(quizletCandidates.length) renderQuizletPreview()">
+              <option value="skip">Bỏ qua từ đã có (an toàn)</option>
+              <option value="update">Cập nhật nghĩa/CL/VD (giữ tiến độ viết & SRS)</option>
+              <option value="add">Vẫn thêm mới (tạo thẻ riêng)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-primary" onclick="previewQuizletImport()">🔍 Xem trước & Tách từ</button>
+          <button class="btn btn-amber btn-sm" onclick="fillQuizletSample()">🧪 Dán thử 2 từ mẫu</button>
+          <button class="btn btn-white btn-sm" onclick="clearQuizletInput()">🗑️ Xóa ô nhập</button>
+        </div>
+
+        <!-- Step 3: Kết quả tách & Xem trước -->
+        <div id="quizlet-status" class="hidden diag-box info"></div>
+        <div id="quizlet-preview" class="hidden stack-sm"></div>
+      </div>
+
       <!-- Bulk AI -->
       <div id="add-bulk" class="hidden card stack">
+        <div class="diag-box info row-between" style="gap:8px;">
+          <span>💡 Bị lỗi HTTP 403 / chưa có API Key? Chuyển sang tab <strong>📋 Nhập Quizlet (0đ)</strong> để dùng AI ngoài miễn phí và nạp 90–100 từ cực nhanh!</span>
+          <button class="btn btn-amber btn-xs" onclick="setAddSubTab('quizlet')">Mở Nhập Quizlet</button>
+        </div>
         <h3 style="font-size:16px;font-weight:800;">✨ Nhập danh sách từ bằng Gemini AI</h3>
         <p class="helper">Dán danh sách chữ Hán (cách nhau bởi dấu phẩy, dấu <code>、</code>, chấm phẩy hoặc xuống dòng). Hệ thống tự chia nhỏ <strong>mỗi nhóm 8 từ</strong> để không bị lỗi cắt cụt và lưu ngay từng nhóm hoàn tất!</p>
         <textarea id="bulk-input" class="textarea cjk" placeholder="缓解, 逻辑, 鼓励, 适应&#10;克服&#10;珍惜"></textarea>
@@ -1182,6 +1258,10 @@
 
       <!-- OCR -->
       <div id="add-ocr" class="hidden card stack">
+        <div class="diag-box info row-between" style="gap:8px;">
+          <span>💡 Bị lỗi HTTP 403 / chưa có API Key? Chuyển sang tab <strong>📋 Nhập Quizlet (0đ)</strong> để dùng AI ngoài miễn phí và nạp 90–100 từ cực nhanh!</span>
+          <button class="btn btn-amber btn-xs" onclick="setAddSubTab('quizlet')">Mở Nhập Quizlet</button>
+        </div>
         <h3 style="font-size:16px;font-weight:800;">📷 Chụp ảnh OCR trích xuất từ vựng</h3>
         <p class="helper">Chụp trang sách/vở hoặc chọn ảnh có từ vựng tiếng Trung. Cần Gemini API Key trong Cài đặt ⚙️.</p>
         <input type="file" id="ocr-file" accept="image/*" class="input" onchange="handleOcrFile(event)">
@@ -1365,14 +1445,19 @@
         </div>
         <div>
           <label class="label">Gemini Model ID</label>
+          <select id="set-gemini-model-pick" class="select" style="margin-bottom:6px;" onchange="onGeminiModelPickChange(this.value)">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Khuyên dùng)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="">— Hoặc tự gõ Model ID bên dưới —</option>
+          </select>
           <div class="row" style="flex-wrap:nowrap;">
-            <input id="set-gemini-model" type="text" class="input" list="gemini-model-list" placeholder="gemini-2.5-flash">
+            <input id="set-gemini-model" type="text" class="input" list="gemini-model-list" placeholder="gemini-3.5-flash-lite">
             <button id="load-models-btn" class="btn btn-soft btn-sm" style="white-space:nowrap;" onclick="loadGeminiModelsFromKey()">🔄 Tự tải Model</button>
           </div>
           <datalist id="gemini-model-list">
-            <option value="gemini-2.5-flash"></option>
-            <option value="gemini-2.5-flash-lite"></option>
             <option value="gemini-3.5-flash-lite"></option>
+            <option value="gemini-2.5-flash-lite"></option>
             <option value="gemini-2.0-flash"></option>
           </datalist>
         </div>
@@ -1424,7 +1509,7 @@
     const AI_KEY_STORAGE = 'nekohanzi_gemini_key';
     const AI_MODEL_STORAGE = 'nekohanzi_gemini_model';
     const DEVICE_ID_KEY = 'nekohanzi_device_id';
-    const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+    const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
     const DEFAULT_MASCOT = {
       coat: 'tabby-grey',
@@ -1705,6 +1790,8 @@
     let ocrMime = 'image/jpeg';
     let bulkCandidates = [];
     let ocrCandidates = [];
+    let quizletCandidates = [];
+    let quizletParseErrors = [];
 
     function todayStr() { return new Date().toISOString().slice(0, 10); }
     function escapeHtml(s) {
@@ -2439,6 +2526,7 @@
         }
       };
       setVal('f-folder', { defaultFirstSub: true });
+      setVal('quizlet-folder', { defaultFirstSub: true });
       setVal('bulk-folder', { defaultFirstSub: true });
       setVal('ocr-folder', { defaultFirstSub: true });
       setVal('bulk-move-target', { defaultFirstSub: true });
@@ -2616,13 +2704,24 @@
 
     function openSettingsModal(scrollTo) {
       document.getElementById('set-gemini-key').value = localStorage.getItem(AI_KEY_STORAGE) || '';
-      document.getElementById('set-gemini-model').value = localStorage.getItem(AI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL;
+      const storedModel = String(localStorage.getItem(AI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL).replace(/^models\//i, '').trim() || DEFAULT_GEMINI_MODEL;
+      document.getElementById('set-gemini-model').value = storedModel;
+      syncGeminiModelPickDropdown(storedModel);
       document.getElementById('ai-test-result').classList.add('hidden');
       renderSyncUI();
       applyMascotEverywhere();
       openModal('settings-modal');
       if (scrollTo === 'cloud') document.getElementById('cloud-section').scrollIntoView({ behavior: 'smooth' });
       else if (scrollTo === 'mascot') document.getElementById('mascot-section').scrollIntoView({ behavior: 'smooth' });
+    }
+    function syncGeminiModelPickDropdown(modelVal) {
+      const sel = document.getElementById('set-gemini-model-pick');
+      if (!sel) return;
+      const clean = String(modelVal || '').replace(/^models\//i, '').trim();
+      sel.value = Array.from(sel.options).some(o => o.value === clean) ? clean : '';
+    }
+    function onGeminiModelPickChange(val) {
+      if (val) document.getElementById('set-gemini-model').value = val;
     }
 
     document.addEventListener('keydown', (e) => {
@@ -2807,6 +2906,7 @@
             </div>
             <div class="row">
               ${w.hanviet ? `<span class="badge badge-hv">${escapeHtml(w.hanviet)}</span>` : ''}
+              ${w.collocations && w.collocations.length ? `<span class="badge badge-en">🔗 ${w.collocations.length} CL</span>` : ''}
               <span class="badge badge-matcha">${escapeHtml(getFolderPathLabel(w.folderId))}</span>
             </div>
             <div class="vocab-vi">${escapeHtml(w.vi || '')}</div>
@@ -2840,11 +2940,11 @@
       document.getElementById('det-folder-select').innerHTML = buildGroupedFolderOptionsHtml({ selectedValue: w.folderId || '' });
 
       document.getElementById('det-collocs').innerHTML = (w.collocations && w.collocations.length)
-        ? w.collocations.map(c => `<div class="card-soft row-between" style="padding:10px;"><div><div class="cjk" style="font-weight:800;">${escapeHtml(c.zh)}</div><div class="helper">${escapeHtml(c.pinyin)}</div><div style="font-size:13px;font-weight:700;">${escapeHtml(c.vi)}</div></div><button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(c.zh)}'))">🔊</button></div>`).join('')
+        ? w.collocations.map(c => `<div class="card-soft row-between" style="padding:10px;"><div><div class="cjk" style="font-weight:800;">${escapeHtml(c.zh)}</div>${c.pinyin ? `<div class="helper">${escapeHtml(c.pinyin)}</div>` : ''}<div style="font-size:13px;font-weight:700;">${escapeHtml(c.vi)}</div></div><button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(c.zh)}'))">🔊</button></div>`).join('')
         : `<div class="helper">Chưa có collocation.</div>`;
 
       document.getElementById('det-examples').innerHTML = (w.examples && w.examples.length)
-        ? w.examples.map(ex => `<div class="card-soft" style="padding:10px;"><div class="row-between"><strong class="cjk" style="font-size:14px;">${escapeHtml(ex.zh)}</strong><button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(ex.zh)}'))">🔊</button></div><div class="helper">${escapeHtml(ex.pinyin)}</div><div style="font-size:13px;font-weight:700;">${escapeHtml(ex.vi)}</div></div>`).join('')
+        ? w.examples.map(ex => `<div class="card-soft" style="padding:10px;"><div class="row-between"><strong class="cjk" style="font-size:14px;">${escapeHtml(ex.zh)}</strong><button class="btn btn-blue btn-sm" onclick="speakWord(decodeURIComponent('${safeJsArg(ex.zh)}'))">🔊</button></div>${ex.pinyin ? `<div class="helper">${escapeHtml(ex.pinyin)}</div>` : ''}<div style="font-size:13px;font-weight:700;">${escapeHtml(ex.vi)}</div></div>`).join('')
         : `<div class="helper">Chưa có câu ví dụ.</div>`;
 
       openModal('detail-modal');
@@ -3297,9 +3397,20 @@
       document.getElementById('fc-back-pos').classList.toggle('hidden', !w.pos);
       document.getElementById('fc-back-vi').textContent = w.vi;
       document.getElementById('fc-back-en').textContent = w.en ? `🇬🇧 ${w.en}` : '';
+      const clBox = document.getElementById('fc-back-collocs');
+      if (clBox) {
+        if (w.collocations && w.collocations.length) {
+          clBox.classList.remove('hidden');
+          clBox.innerHTML = `<div style="font-size:11px;font-weight:800;color:var(--ink-muted);margin-bottom:4px;">🔗 Collocations</div>` +
+            w.collocations.map(c => `<div style="margin-bottom:3px;"><strong class="cjk">${escapeHtml(c.zh)}</strong>${c.pinyin ? ` <span class="helper">(${escapeHtml(c.pinyin)})</span>` : ''}${c.vi ? ` — ${escapeHtml(c.vi)}` : ''}</div>`).join('');
+        } else {
+          clBox.classList.add('hidden');
+          clBox.innerHTML = '';
+        }
+      }
       const ex = (w.examples && w.examples[0]) || null;
       document.getElementById('fc-back-example').innerHTML = ex
-        ? `<div class="row-between"><strong class="cjk">${escapeHtml(ex.zh)}</strong><button class="btn btn-blue btn-sm" onclick="event.stopPropagation();speakWord(decodeURIComponent('${safeJsArg(ex.zh)}'))">🔊</button></div><div class="helper">${escapeHtml(ex.pinyin)}</div><div style="font-weight:700;">${escapeHtml(ex.vi)}</div>`
+        ? `<div class="row-between"><strong class="cjk">${escapeHtml(ex.zh)}</strong><button class="btn btn-blue btn-sm" onclick="event.stopPropagation();speakWord(decodeURIComponent('${safeJsArg(ex.zh)}'))">🔊</button></div>${ex.pinyin ? `<div class="helper">${escapeHtml(ex.pinyin)}</div>` : ''}<div style="font-weight:700;">${escapeHtml(ex.vi)}</div>`
         : `<span class="helper">Chưa có câu ví dụ.</span>`;
       document.getElementById('int-1').textContent = '< 10 phút';
       document.getElementById('int-2').textContent = fmtInterval(calcSM2(w.srs, 2).interval);
@@ -3335,93 +3446,474 @@
     }
 
     // -------------------------------------------------------------------------
-    // 11. TAB 4: BÀI TẬP HSK 5
+    // 12. TAB 5: THÊM TỪ + QUIZLET 0Đ IMPORTER + ROBUST GEMINI DIAGNOSTICS
     // -------------------------------------------------------------------------
-    function setQuizMode(m) {
-      quizMode = m;
-      [1, 2, 3].forEach(i => document.getElementById('qm-' + i).className = i === m ? 'btn btn-primary btn-sm' : 'btn btn-white btn-sm');
-      startQuiz();
-    }
+    const QUIZLET_PROMPT_LIST = `Hãy tạo dữ liệu từ vựng tiếng Trung HSK 5 cho danh sách từ bên dưới theo ĐÚNG khuôn mẫu sau (chỉ trả về nội dung trong 1 khối text, không lời mở đầu hay giải thích):
 
-    function startQuiz() {
-      const fld = document.getElementById('quiz-folder-filter').value || 'ALL';
-      const scopeIds = getFolderWordIdsScope(fld);
-      const pool = state.words.filter(w => scopeIds.has(w.id));
-      const basePool = pool.length >= 2 ? pool : state.words;
-      quizScore = 0; quizIdx = 0;
-      const shuffled = [...basePool].sort(() => Math.random() - 0.5).slice(0, Math.min(6, basePool.length));
-      quizItems = shuffled.map(w => {
-        const distractors = state.words.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        const allOpts = [w, ...distractors].sort(() => Math.random() - 0.5);
-        if (quizMode === 1) return { prompt: w.word, answer: w.id, options: allOpts.map(o => ({ id: o.id, text: `${o.vi}${o.en ? ` (${o.en})` : ''}` })), word: w };
-        if (quizMode === 2) return { prompt: `${w.vi}  [${w.hanviet || ''}]`, answer: w.id, options: allOpts.map(o => ({ id: o.id, text: `${o.word} (${o.pinyin})` })), word: w };
-        const ex = (w.examples && w.examples[0]) || { zh: `我们需要理解${w.word}。`, vi: w.vi };
-        return { prompt: ex.zh.includes(w.word) ? ex.zh.replace(w.word, ' _____ ') : `请选出正确的词语：_____（${w.vi}）`, answer: w.id, options: allOpts.map(o => ({ id: o.id, text: o.word })), word: w };
-      });
-      renderQuizItem();
-    }
+<Chữ Hán>(<từ loại viết tắt: n/v/adj/adv/pron/conj/prep/m>)=(/<pinyin có dấu thanh>/)
+(<Âm Hán Việt viết hoa chữ cái đầu>)
+<Nghĩa tiếng Việt ngắn gọn, sát HSK 5>
+<Nghĩa tiếng Anh ngắn gọn>
+CL: <cụm 1> (<nghĩa Việt>); <cụm 2> (<nghĩa Việt>); <cụm 3> (<nghĩa Việt>)
+VD: <1 câu ví dụ tự nhiên bằng tiếng Trung> (<dịch tiếng Việt>)+
 
-    function renderQuizItem() {
-      quizAnswered = false;
-      document.getElementById('quiz-explain').classList.add('hidden');
-      document.getElementById('quiz-next-btn').classList.add('hidden');
-      if (!quizItems.length) return;
-      const q = quizItems[quizIdx];
-      document.getElementById('quiz-progress').textContent = `Câu ${quizIdx + 1} / ${quizItems.length}`;
-      document.getElementById('quiz-score').textContent = `Điểm: ${quizScore}`;
-      document.getElementById('quiz-prompt').textContent = q.prompt;
-      document.getElementById('quiz-options').innerHTML = q.options.map((o, i) =>
-        `<button class="quiz-opt" data-oid="${escapeHtml(o.id)}" onclick="answerQuiz(decodeURIComponent('${safeJsArg(o.id)}'), this)">${String.fromCharCode(65 + i)}. ${escapeHtml(o.text)}</button>`
-      ).join('');
-    }
+Lưu ý bắt buộc:
+- Dùng đúng dấu "=" giữa "(từ loại)" và "(/pinyin/)".
+- Mỗi từ kết thúc bằng đúng 1 dấu "+" ở cuối dòng VD, không để dòng trống thừa.
+- Không dùng Markdown in đậm (**).
+- Trong CL và VD chỉ cần chữ Hán và nghĩa tiếng Việt, không kèm pinyin.
 
-    function answerQuiz(pickedId, btn) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const q = quizItems[quizIdx];
-      if (pickedId === q.answer) {
-        quizScore += 10; btn.classList.add('correct');
-        document.getElementById('quiz-speech').textContent = 'Chuẩn xác! Giỏi quá đi mất! 🐾';
-      } else {
-        btn.classList.add('wrong');
-        document.querySelectorAll('.quiz-opt').forEach(b => { if (b.dataset.oid === q.answer) b.classList.add('correct'); });
-        document.getElementById('quiz-speech').textContent = 'Chưa đúng mất rồi, xem giải thích nhé!';
-      }
-      document.getElementById('quiz-score').textContent = `Điểm: ${quizScore}`;
-      const w = q.word;
-      const exp = document.getElementById('quiz-explain');
-      exp.classList.remove('hidden');
-      exp.innerHTML = `<strong class="cjk">${escapeHtml(w.word)}</strong> (${escapeHtml(w.pinyin)}) • <span class="badge badge-hv">${escapeHtml(w.hanviet || '')}</span><br>${escapeHtml(w.vi)} ${w.en ? `— <span style="color:#1d4f8a;">🇬🇧 ${escapeHtml(w.en)}</span>` : ''}`;
-      const nextBtn = document.getElementById('quiz-next-btn');
-      nextBtn.classList.remove('hidden');
-      nextBtn.textContent = quizIdx < quizItems.length - 1 ? 'Câu tiếp theo →' : 'Làm lượt mới ↺';
-    }
-    function nextQuizQuestion() { if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuizItem(); } else startQuiz(); }
+Danh sách từ:
+[DÁN 30–40 TỪ/LẦN VÀO ĐÂY]`;
 
-    async function generateAIQuiz() {
-      const fld = document.getElementById('quiz-folder-filter').value || 'ALL';
-      const scopeIds = getFolderWordIdsScope(fld);
-      const pool = state.words.filter(w => scopeIds.has(w.id));
-      const sample = (pool.length ? pool : state.words).slice(0, 8).map(w => `${w.word}(${w.vi})`).join(', ');
-      toast('⏳ Mèo AI đang tạo đề HSK 5...');
-      try {
-        const raw = await callGemini([{ text: `Tạo 4 câu trắc nghiệm điền từ HSK 5 dạng JSON array thuần từ: ${sample}. Schema: [{"prompt":"câu có _____","options":["t1","t2","t3","t4"],"answer":"t1","explain":"giải thích ngắn tiếng Việt"}]` }], { json: true });
-        const arr = JSON.parse(stripFences(raw));
-        quizItems = arr.map(it => ({ prompt: it.prompt, answer: it.answer, options: (it.options || []).map(o => ({ id: o, text: o })), word: { word: it.answer, pinyin: '', hanviet: 'AI HSK 5', vi: it.explain, en: '' } }));
-        quizIdx = 0; quizScore = 0; renderQuizItem();
-        toast('✨ Đã tạo đề HSK 5 mới!');
-      } catch (e) { toast('⚠️ ' + e.message.split('\n')[0]); }
-    }
+    const QUIZLET_PROMPT_IMAGE = `Hãy tạo dữ liệu từ vựng tiếng Trung HSK 5 cho danh sách từ bên dưới theo ĐÚNG khuôn mẫu sau (chỉ trả về nội dung trong 1 khối text, không lời mở đầu hay giải thích):
 
-    // -------------------------------------------------------------------------
-    // 12. TAB 5: THÊM TỪ + ROBUST GEMINI DIAGNOSTICS
-    // -------------------------------------------------------------------------
+<Chữ Hán>(<từ loại viết tắt: n/v/adj/adv/pron/conj/prep/m>)=(/<pinyin có dấu thanh>/)
+(<Âm Hán Việt viết hoa chữ cái đầu>)
+<Nghĩa tiếng Việt ngắn gọn, sát HSK 5>
+<Nghĩa tiếng Anh ngắn gọn>
+CL: <cụm 1> (<nghĩa Việt>); <cụm 2> (<nghĩa Việt>); <cụm 3> (<nghĩa Việt>)
+VD: <1 câu ví dụ tự nhiên bằng tiếng Trung> (<dịch tiếng Việt>)+
+
+Lưu ý bắt buộc:
+- Dùng đúng dấu "=" giữa "(từ loại)" và "(/pinyin/)".
+- Mỗi từ kết thúc bằng đúng 1 dấu "+" ở cuối dòng VD, không để dòng trống thừa.
+- Không dùng Markdown in đậm (**).
+- Trong CL và VD chỉ cần chữ Hán và nghĩa tiếng Việt, không kèm pinyin.
+
+Hãy đọc toàn bộ từ vựng tiếng Trung trong ảnh đính kèm, rồi trả về đúng khuôn mẫu trên (chỉ 1 khối text, không giải thích).`;
+
+    const QUIZLET_POS_MAP = {
+      n: 'Danh từ', v: 'Động từ', adj: 'Tính từ', adv: 'Phó từ',
+      pron: 'Đại từ', conj: 'Liên từ', prep: 'Giới từ', m: 'Lượng từ',
+      num: 'Số từ', part: 'Trợ từ', idiom: 'Thành ngữ', int: 'Thán từ', phr: 'Cụm từ'
+    };
+
     function setAddSubTab(sub) {
-      ['manual', 'bulk', 'ocr'].forEach(k => {
+      ['manual', 'quizlet', 'bulk', 'ocr'].forEach(k => {
         document.getElementById('add-' + k).classList.toggle('hidden', k !== sub);
-        document.getElementById('as-' + k).className = k === sub ? 'btn btn-primary btn-sm' : 'btn btn-white btn-sm';
+        const btn = document.getElementById('as-' + k);
+        if (btn) btn.className = k === sub ? 'btn btn-primary btn-sm' : (k === 'quizlet' ? 'btn btn-amber btn-sm' : 'btn btn-white btn-sm');
       });
     }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      return ok;
+    }
+
+    async function copyQuizletPrompt(kind) {
+      const text = kind === 'image' ? QUIZLET_PROMPT_IMAGE : QUIZLET_PROMPT_LIST;
+      const ok = await copyTextSafe(text);
+      toast(ok ? (kind === 'image' ? '📋 Đã copy Prompt cho ảnh sách/vở!' : '📋 Đã copy Prompt danh sách từ!') : '⚠️ Không thể tự copy, hãy bôi đen khung prompt bên dưới.');
+    }
+
+    function fillQuizletSample() {
+      document.getElementById('quizlet-input').value =
+`某时(n)=(/mǒushí/)
+(Mỗ Thời)
+Lúc nào đó, một thời điểm nào đó
+Sometime, at a certain time
+CL: 在某时 (vào lúc nào đó); 某时某刻 (một lúc nào đó); 某时开始 (bắt đầu vào lúc nào đó)
+VD: 我们计划在下周的某时举行一次项目会议。 (Chúng tôi dự định tổ chức một cuộc họp dự án vào lúc nào đó trong tuần tới.)+
+无私(adj)=(/wúsī/)
+(Vô Tư)
+Vô tư, không vụ lợi, hết lòng vì người khác
+Selfless, unselfish
+CL: 无私奉献 (cống hiến vô tư); 无私的爱 (tình yêu vô tư); 大公无私 (chí công vô tư)
+VD: 她对学生有着无私的爱与耐心。 (Cô ấy dành cho học sinh tình yêu thương và sự kiên nhẫn vô tư.)+`;
+      previewQuizletImport();
+    }
+
+    function clearQuizletInput() {
+      document.getElementById('quizlet-input').value = '';
+      quizletCandidates = [];
+      quizletParseErrors = [];
+      document.getElementById('quizlet-status').classList.add('hidden');
+      document.getElementById('quizlet-preview').classList.add('hidden');
+      document.getElementById('quizlet-preview').innerHTML = '';
+    }
+
+    function handleQuizletFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const content = String(ev.target.result || '');
+        const ta = document.getElementById('quizlet-input');
+        const append = document.getElementById('quizlet-append').checked;
+        if (append && ta.value.trim()) ta.value = ta.value.trim() + '\n' + content.trim();
+        else ta.value = content;
+        previewQuizletImport();
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    }
+
+    function extractSmartTrailingParen(str) {
+      const s = String(str || '').trim();
+      if (!s) return { main: '', paren: '' };
+      const last = s[s.length - 1];
+      if (last !== ')' && last !== '）') return { main: s, paren: '' };
+      let depth = 0;
+      let startIdx = -1;
+      for (let i = s.length - 1; i >= 0; i--) {
+        const c = s[i];
+        if (c === ')' || c === '）') depth++;
+        else if (c === '(' || c === '（') {
+          depth--;
+          if (depth === 0) { startIdx = i; break; }
+        }
+      }
+      if (startIdx < 0) return { main: s, paren: '' };
+      return {
+        main: s.slice(0, startIdx).trim(),
+        paren: s.slice(startIdx + 1, -1).trim()
+      };
+    }
+
+    function mapPosLabel(rawPos) {
+      const clean = String(rawPos || '').trim();
+      if (!clean) return '';
+      return clean.split('/').map(p => {
+        const key = p.trim().toLowerCase().replace(/\.$/, '');
+        return QUIZLET_POS_MAP[key] || p.trim();
+      }).filter(Boolean).join(' / ');
+    }
+
+    function isQuizletHeaderLine(line) {
+      const s = String(line || '').trim();
+      if (!s || !s.includes('=')) return false;
+      if (/^[^\n=]{1,40}\s*=\s*\(\s*\/[^\/]+\/\s*\)/.test(s)) return true;
+      if (/^[\u4e00-\u9fff·•]{1,12}\s*(?:[\(（][^\)）]*[\)）])?\s*=/.test(s)) return true;
+      return false;
+    }
+
+    function parseClOrVdEntry(rawEntry) {
+      let s = String(rawEntry || '').trim();
+      if (!s) return null;
+      if (s.includes('|')) {
+        const [zh = '', pinyin = '', vi = ''] = s.split('|').map(x => x.trim());
+        return zh ? { zh, pinyin, vi } : null;
+      }
+      const { main, paren } = extractSmartTrailingParen(s);
+      if (paren) {
+        let zh = main;
+        let pinyin = '';
+        const pm = zh.match(/\[([^\]]+)\]/);
+        if (pm) {
+          pinyin = pm[1].trim();
+          zh = zh.replace(pm[0], '').trim();
+        }
+        return zh ? { zh, pinyin, vi: paren } : null;
+      }
+      const dashParts = s.split(/\s+[-–—]\s+/);
+      if (dashParts.length >= 2) {
+        return { zh: dashParts[0].trim(), pinyin: '', vi: dashParts.slice(1).join(' - ').trim() };
+      }
+      return { zh: s, pinyin: '', vi: '' };
+    }
+
+    function parseQuizletText(rawText) {
+      let text = String(rawText || '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .replace(/[\u200B-\u200D\uFEFF]/g, '');
+      // Strip markdown code fences & accidental bold/underline
+      text = text.replace(/```[a-zA-Z]*\s*/g, '').replace(/```/g, '');
+      text = text.replace(/\*\*/g, '').replace(/__/g, '');
+      // Split glued cards like ...)+某(pron)=
+      text = text.replace(/\)\+\s*(?=[\u4e00-\u9fff])/g, ')+\n');
+
+      const lines = text.split('\n');
+      const blocks = [];
+      let cur = [];
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (line === '+') {
+          if (cur.length) { blocks.push(cur); cur = []; }
+          continue;
+        }
+        if (cur.length >= 1 && isQuizletHeaderLine(line)) {
+          blocks.push(cur);
+          cur = [line];
+          continue;
+        }
+        const endsWithPlus = /\+\s*$/.test(line);
+        const cleanedLine = endsWithPlus ? line.replace(/\+\s*$/, '').trim() : line;
+        if (cleanedLine) cur.push(cleanedLine);
+        if (endsWithPlus && cur.length) {
+          blocks.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length) blocks.push(cur);
+
+      const items = [];
+      const errors = [];
+
+      for (const bLines of blocks) {
+        if (!bLines.length) continue;
+        const header = bLines[0];
+        const eqIdx = header.indexOf('=');
+        if (eqIdx < 0) {
+          errors.push(bLines.join(' ').slice(0, 70));
+          continue;
+        }
+        const leftRaw = header.slice(0, eqIdx).trim();
+        const rightRaw = header.slice(eqIdx + 1).trim();
+
+        const posMatches = leftRaw.match(/[\(（]([^\)）]*)[\)）]/g) || [];
+        const rawPos = posMatches.length ? posMatches[0].slice(1, -1).trim() : '';
+        const pos = mapPosLabel(rawPos);
+        const word = leftRaw
+          .replace(/[\(（][^\)）]*[\)）]/g, '')
+          .replace(/^[\s•·\-\d\.\)"'“”]+|[\s•·\-\)"'“”]+$/g, '')
+          .trim();
+
+        if (!word || !/[\u4e00-\u9fff]/.test(word)) {
+          errors.push(header.slice(0, 70));
+          continue;
+        }
+
+        let pinyin = rightRaw
+          .replace(/^\s*[\(（]\s*/, '')
+          .replace(/\s*[\)）]\s*$/, '')
+          .replace(/^\/\s*/, '')
+          .replace(/\s*\/$/, '')
+          .trim();
+
+        let hanviet = '';
+        let vi = '';
+        let en = '';
+        let clBuf = [];
+        let vdBuf = [];
+        let mode = 'meta'; // 'meta' | 'cl' | 'vd'
+        let nonPrefixedIdx = 0;
+
+        for (let i = 1; i < bLines.length; i++) {
+          const ln = bLines[i].trim();
+          if (!ln) continue;
+
+          if (/^(CL|Collocations?)\s*[:：]/i.test(ln)) {
+            mode = 'cl';
+            clBuf.push(ln.replace(/^(CL|Collocations?)\s*[:：]\s*/i, '').trim());
+            continue;
+          }
+          if (/^(VD|Ví dụ|Vi du|EX|Example)\s*[:：]/i.test(ln)) {
+            mode = 'vd';
+            vdBuf.push(ln.replace(/^(VD|Ví dụ|Vi du|EX|Example)\s*[:：]\s*/i, '').trim());
+            continue;
+          }
+          if (mode === 'cl') { clBuf.push(ln); continue; }
+          if (mode === 'vd') { vdBuf.push(ln); continue; }
+
+          if (nonPrefixedIdx === 0 && /^[\(（][^\)）]+[\)）]$/.test(ln)) {
+            const inner = ln.slice(1, -1).trim();
+            if (!/^(không có|none|-|—)$/i.test(inner)) hanviet = inner.toUpperCase();
+            nonPrefixedIdx++;
+            continue;
+          }
+          if (!vi) { vi = ln; nonPrefixedIdx++; continue; }
+          if (!en) { en = ln; nonPrefixedIdx++; continue; }
+        }
+
+        const collocations = clBuf.length
+          ? clBuf.join(' ').split(/[;；]/).map(parseClOrVdEntry).filter(Boolean)
+          : [];
+        const examples = [];
+        if (vdBuf.length) {
+          const parsedVd = parseClOrVdEntry(vdBuf.join(' '));
+          if (parsedVd && parsedVd.zh) examples.push(parsedVd);
+        }
+
+        items.push({ word, pinyin, hanviet, pos, vi, en, collocations, examples });
+      }
+
+      return { items, errors };
+    }
+
+    function previewQuizletImport() {
+      const raw = document.getElementById('quizlet-input').value;
+      const statusBox = document.getElementById('quizlet-status');
+      const prevBox = document.getElementById('quizlet-preview');
+      if (!raw.trim()) {
+        statusBox.className = 'diag-box err';
+        statusBox.classList.remove('hidden');
+        statusBox.textContent = '⚠️ Hãy dán danh sách từ theo mẫu hoặc tải file .txt trước nhé!';
+        prevBox.classList.add('hidden');
+        return;
+      }
+
+      const { items, errors } = parseQuizletText(raw);
+      quizletParseErrors = errors;
+      const existingSet = new Set(state.words.map(w => w.word));
+      const seenBatch = new Set();
+      const dupMode = document.getElementById('quizlet-dup-mode').value;
+
+      quizletCandidates = items.map(it => {
+        const isExisting = existingSet.has(it.word);
+        const isBatchDup = seenBatch.has(it.word);
+        seenBatch.add(it.word);
+        const checked = dupMode === 'skip' ? (!isExisting && !isBatchDup) : !isBatchDup;
+        return { ...it, isExisting, isBatchDup, checked };
+      });
+
+      renderQuizletPreview();
+    }
+
+    function renderQuizletPreview() {
+      const statusBox = document.getElementById('quizlet-status');
+      const prevBox = document.getElementById('quizlet-preview');
+      const total = quizletCandidates.length;
+      const newCnt = quizletCandidates.filter(c => !c.isExisting && !c.isBatchDup).length;
+      const dupCnt = quizletCandidates.filter(c => c.isExisting).length;
+      const clCnt = quizletCandidates.filter(c => c.collocations.length > 0).length;
+      const vdCnt = quizletCandidates.filter(c => c.examples.length > 0).length;
+      const errCnt = quizletParseErrors.length;
+      const pickedCnt = quizletCandidates.filter(c => c.checked).length;
+      const folderId = document.getElementById('quizlet-folder').value || null;
+      const folderLabel = getFolderPathLabel(folderId);
+
+      statusBox.classList.remove('hidden');
+      statusBox.className = total ? 'diag-box ok' : 'diag-box err';
+      statusBox.textContent = total
+        ? `✅ Đã tách thành công ${total} từ  •  Mới: ${newCnt}  •  Trùng từ cũ: ${dupCnt}  •  Có CL: ${clCnt}  •  Có VD: ${vdCnt}${errCnt ? `  •  Bỏ qua/lỗi: ${errCnt}` : ''}`
+        : `⚠️ Không tách được từ nào. Kiểm tra xem dòng đầu mỗi thẻ đã có dạng ChữHán(từ loại)=(/pinyin/) chưa nhé.`;
+
+      if (!total) {
+        prevBox.classList.add('hidden');
+        return;
+      }
+
+      prevBox.classList.remove('hidden');
+      const rowsHtml = quizletCandidates.map((c, i) => {
+        const badges = [];
+        if (c.isBatchDup) badges.push(`<span class="badge badge-hv">Trùng trong lô</span>`);
+        else if (c.isExisting) badges.push(`<span class="badge badge-hv">Trùng từ cũ</span>`);
+        else badges.push(`<span class="badge badge-matcha">Mới</span>`);
+        if (!c.vi) badges.push(`<span class="badge" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger);">Thiếu nghĩa</span>`);
+        if (!c.collocations.length) badges.push(`<span class="badge" style="background:#f3f4f6;color:var(--ink-muted);">Chưa có CL</span>`);
+        const clText = c.collocations.length
+          ? `<div class="helper" style="margin-top:3px;">🔗 ${c.collocations.map(x => `<span class="cjk" style="font-weight:700;color:var(--ink);">${escapeHtml(x.zh)}</span>${x.vi ? ` (${escapeHtml(x.vi)})` : ''}`).join('; ')}</div>`
+          : '';
+        const vdText = c.examples.length
+          ? `<div class="helper" style="margin-top:2px;">💬 <span class="cjk" style="color:var(--ink);">${escapeHtml(c.examples[0].zh)}</span>${c.examples[0].vi ? ` — ${escapeHtml(c.examples[0].vi)}` : ''}</div>`
+          : '';
+        return `
+          <label class="card-soft row" style="align-items:flex-start;cursor:pointer;padding:10px;">
+            <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="quizletCandidates[${i}].checked=this.checked;updateQuizletSaveBtn()" style="width:17px;height:17px;margin-top:3px;flex-shrink:0;">
+            <div style="flex:1;min-width:0;">
+              <div class="row" style="gap:6px;">
+                <span class="helper">#${i + 1}</span>
+                <strong class="cjk" style="font-size:18px;">${escapeHtml(c.word)}</strong>
+                ${c.pos ? `<span class="badge badge-en">${escapeHtml(c.pos)}</span>` : ''}
+                ${c.pinyin ? `<span style="font-size:12px;font-weight:700;color:var(--matcha-dark);">${escapeHtml(c.pinyin)}</span>` : ''}
+                ${c.hanviet ? `<span class="badge badge-hv">${escapeHtml(c.hanviet)}</span>` : ''}
+                ${badges.join('')}
+              </div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${escapeHtml(c.vi || '')}${c.en ? ` <span class="helper" style="color:#1d4f8a;">• ${escapeHtml(c.en)}</span>` : ''}</div>
+              ${clText}${vdText}
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const errHtml = errCnt
+        ? `<div class="diag-box err" style="margin-top:6px;">⚠️ ${errCnt} đoạn không đúng khuôn đã bị bỏ qua:\n${quizletParseErrors.slice(0, 5).map(x => '• ' + escapeHtml(x)).join('\n')}</div>`
+        : '';
+
+      prevBox.innerHTML = `
+        <div class="row-between">
+          <div class="row">
+            <button class="btn btn-white btn-xs" onclick="toggleAllQuizletChecks('all')">Chọn tất cả</button>
+            <button class="btn btn-white btn-xs" onclick="toggleAllQuizletChecks('none')">Bỏ chọn</button>
+            <button class="btn btn-soft btn-xs" onclick="toggleAllQuizletChecks('new')">Chỉ chọn từ mới</button>
+          </div>
+          <span class="helper" id="quizlet-picked-label">Đã chọn ${pickedCnt}/${total} từ</span>
+        </div>
+        <div class="stack-sm" style="max-height:440px;overflow-y:auto;padding-right:2px;">${rowsHtml}</div>
+        ${errHtml}
+        <button id="quizlet-save-btn" class="btn btn-primary btn-block" onclick="commitQuizletImport()">💾 Lưu ${pickedCnt} từ vào "${escapeHtml(folderLabel)}"</button>
+      `;
+    }
+
+    function toggleAllQuizletChecks(mode) {
+      quizletCandidates.forEach(c => {
+        if (mode === 'all') c.checked = true;
+        else if (mode === 'none') c.checked = false;
+        else if (mode === 'new') c.checked = !c.isExisting && !c.isBatchDup;
+      });
+      renderQuizletPreview();
+    }
+
+    function updateQuizletSaveBtn() {
+      const picked = quizletCandidates.filter(c => c.checked).length;
+      const folderLabel = getFolderPathLabel(document.getElementById('quizlet-folder').value || null);
+      const lbl = document.getElementById('quizlet-picked-label');
+      if (lbl) lbl.textContent = `Đã chọn ${picked}/${quizletCandidates.length} từ`;
+      const btn = document.getElementById('quizlet-save-btn');
+      if (btn) btn.textContent = `💾 Lưu ${picked} từ vào "${folderLabel}"`;
+    }
+
+    function commitQuizletImport() {
+      const picked = quizletCandidates.filter(c => c.checked);
+      if (!picked.length) return toast('Chưa chọn từ nào để lưu!');
+      const folderId = document.getElementById('quizlet-folder').value || null;
+      const dupMode = document.getElementById('quizlet-dup-mode').value;
+      let added = 0, updated = 0, skipped = 0;
+
+      const toAdd = [];
+      picked.forEach(it => {
+        const existing = state.words.find(w => w.word === it.word);
+        if (existing && dupMode === 'skip') { skipped++; return; }
+        if (existing && dupMode === 'update') {
+          if (it.pinyin) existing.pinyin = it.pinyin;
+          if (it.hanviet) existing.hanviet = it.hanviet;
+          if (it.pos) existing.pos = it.pos;
+          if (it.vi) existing.vi = it.vi;
+          if (it.en) existing.en = it.en;
+          if (it.collocations.length) existing.collocations = it.collocations;
+          if (it.examples.length) existing.examples = it.examples;
+          if (folderId) existing.folderId = folderId;
+          existing.updatedAt = Date.now();
+          updated++;
+          return;
+        }
+        toAdd.push(normalizeWord({ ...it, folderId, updatedAt: Date.now() }));
+        added++;
+      });
+
+      // Unshift reversed so word #1 in the batch appears first
+      toAdd.reverse().forEach(nw => state.words.unshift(nw));
+
+      markStateDirty(false);
+      populateAllFolderSelects();
+      if (folderId) selectedFolderId = folderId;
+      clearQuizletInput();
+      renderVocab();
+      switchTab('vocab');
+      toast(`✅ Đã lưu ${added} từ mới (cập nhật ${updated} từ, bỏ qua ${skipped} từ trùng) vào "${getFolderPathLabel(folderId)}"!`, 4500);
+    }
+
+    function setAddSubTab_unused() {}
     function resetManualForm() {
       document.getElementById('manual-heading').textContent = 'Thêm từ vựng mới';
       document.getElementById('edit-word-id').value = '';
@@ -3462,20 +3954,24 @@
     function explainGeminiHttpError(status, apiMsg) {
       const low = String(apiMsg || '').toLowerCase();
       if (status === 403) {
+        if (low.includes('free tier') || low.includes('billing') || low.includes('project-unavailable') || low.includes('not available for this project')) {
+          return 'Dự án (Project) gắn với Key này không có gói miễn phí. Đổi tên Model hay bấm "Tự tải Model" sẽ không hết lỗi này — cần bật Billing tại aistudio.google.com/billing, hoặc thử tạo Key bằng Gmail cá nhân trong Project mới. Mẹo nhanh: dùng tab ➕ Thêm từ → 📋 Nhập Quizlet (0đ, không cần Key)!';
+        }
         if (low.includes('leaked') || low.includes('reported')) return 'API Key bị Google khóa do nghi lộ công khai. Hãy tạo Key mới tại aistudio.google.com/apikey.';
         if (low.includes('referer') || low.includes('referrer')) return 'API Key đang bị giới hạn HTTP referrer. Thêm https://linhhaa-ops.github.io/* hoặc gỡ giới hạn.';
         if (low.includes('disabled') || low.includes('service_blocked')) return 'Key này chưa bật Gemini API (có thể dán nhầm Firebase Key). Hãy tạo Key tại aistudio.google.com/apikey.';
-        return 'Google từ chối quyền (403). Kiểm tra lại Key tại aistudio.google.com/apikey, tắt VPN hoặc bấm "🔄 Tự tải Model".';
+        return 'Google từ chối quyền (403). Kiểm tra lại Key tại aistudio.google.com/apikey hoặc tắt VPN.';
       }
-      if (status === 404) return 'Không tìm thấy Model ID này. Hãy bấm "🔄 Tự tải Model" để chọn đúng model có sẵn trên Key của bạn.';
+      if (status === 404) return 'Không tìm thấy Model ID này. Hãy chọn model khác trong menu hoặc bấm "🔄 Tự tải Model".';
       if (status === 429) return 'Vượt giới hạn gọi miễn phí (HTTP 429). Chờ khoảng 1 phút rồi thử lại.';
       return '';
     }
 
     async function callGemini(parts, options = {}) {
       const apiKey = (options.apiKey !== undefined ? options.apiKey : (localStorage.getItem(AI_KEY_STORAGE) || '')).trim();
-      const model = (options.model !== undefined ? options.model : (localStorage.getItem(AI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL)).trim() || DEFAULT_GEMINI_MODEL;
-      if (!apiKey) throw new Error('Chưa có Gemini API Key. Hãy nhập trong Cài đặt ⚙️.');
+      const rawModel = (options.model !== undefined ? options.model : (localStorage.getItem(AI_MODEL_STORAGE) || DEFAULT_GEMINI_MODEL));
+      const model = String(rawModel || '').replace(/^models\//i, '').trim() || DEFAULT_GEMINI_MODEL;
+      if (!apiKey) throw new Error('Chưa có Gemini API Key. Hãy nhập trong Cài đặt ⚙️ hoặc dùng tab 📋 Nhập Quizlet (0đ).');
       if (apiKey === FIREBASE_CONFIG.apiKey) throw new Error('Bạn đang dán nhầm Firebase API Key! Hãy tạo Gemini API Key tại aistudio.google.com/apikey.');
 
       const body = { contents: [{ role: 'user', parts }] };
@@ -3507,23 +4003,37 @@
       }
       btn.disabled = true; btn.textContent = '⏳ Đang tải...';
       box.className = 'diag-box info'; box.classList.remove('hidden');
-      box.textContent = 'Đang lấy danh sách model hỗ trợ generateContent từ Google...';
+      box.textContent = 'Đang lấy danh sách model văn bản hỗ trợ generateContent từ Google...';
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
         const data = await res.json();
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.error?.message || 'Không lấy được danh sách model.'}`);
+        const excludeRe = /(tts|audio|image|imagen|veo|embed|live|aqa|robotics|computer-use|transcri|speech|whisper|dialog|native-audio|nano-banana|lyria)/i;
         const models = (data.models || [])
           .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-          .map(m => String(m.name || '').replace(/^models\//, ''))
-          .filter(Boolean);
-        if (!models.length) throw new Error('Không tìm thấy model generateContent nào khả dụng trên Key này.');
+          .map(m => String(m.name || '').replace(/^models\//i, '').trim())
+          .filter(m => m && !excludeRe.test(m));
+        if (!models.length) throw new Error('Không tìm thấy model văn bản generateContent nào khả dụng trên Key này.');
+
         document.getElementById('gemini-model-list').innerHTML = models.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
-        const preferred = models.find(m => m.includes('2.5-flash')) || models.find(m => m.includes('flash')) || models[0];
+        const pickEl = document.getElementById('set-gemini-model-pick');
+        if (pickEl) {
+          pickEl.innerHTML = models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}${m === 'gemini-3.5-flash-lite' ? ' (Khuyên dùng)' : ''}</option>`).join('') +
+            `<option value="">— Hoặc tự gõ Model ID bên dưới —</option>`;
+        }
+        const preferred =
+          models.find(m => m === 'gemini-3.5-flash-lite') ||
+          models.find(m => m.includes('3.5-flash-lite')) ||
+          models.find(m => m.includes('flash-lite')) ||
+          models.find(m => m.includes('3.5-flash')) ||
+          models.find(m => m.includes('flash')) ||
+          models[0];
         document.getElementById('set-gemini-model').value = preferred;
+        syncGeminiModelPickDropdown(preferred);
         localStorage.setItem(AI_KEY_STORAGE, apiKey);
         localStorage.setItem(AI_MODEL_STORAGE, preferred);
         box.className = 'diag-box ok';
-        box.textContent = `✅ Đã tải ${models.length} model khả dụng! Tự chọn "${preferred}". Bấm 🧪 Kiểm tra API Key để xác nhận.`;
+        box.textContent = `✅ Đã tải ${models.length} model văn bản (đã lọc bỏ model tts/audio/image)! Tự chọn "${preferred}". Bấm 🧪 Kiểm tra API Key để xác nhận.`;
       } catch (e) {
         box.className = 'diag-box err';
         box.textContent = '⚠️ ' + e.message;
@@ -3532,7 +4042,9 @@
 
     async function testGeminiKey() {
       const apiKey = document.getElementById('set-gemini-key').value.trim();
-      const model = document.getElementById('set-gemini-model').value.trim() || DEFAULT_GEMINI_MODEL;
+      const model = document.getElementById('set-gemini-model').value.replace(/^models\//i, '').trim() || DEFAULT_GEMINI_MODEL;
+      document.getElementById('set-gemini-model').value = model;
+      syncGeminiModelPickDropdown(model);
       const btn = document.getElementById('test-ai-btn');
       const box = document.getElementById('ai-test-result');
       btn.disabled = true; btn.textContent = '⏳ Đang thử...';
@@ -3665,8 +4177,11 @@
 
     function toggleApiKeyVis() { const el = document.getElementById('set-gemini-key'); el.type = el.type === 'password' ? 'text' : 'password'; }
     function saveAiSettings() {
+      const model = document.getElementById('set-gemini-model').value.replace(/^models\//i, '').trim() || DEFAULT_GEMINI_MODEL;
+      document.getElementById('set-gemini-model').value = model;
+      syncGeminiModelPickDropdown(model);
       localStorage.setItem(AI_KEY_STORAGE, document.getElementById('set-gemini-key').value.trim());
-      localStorage.setItem(AI_MODEL_STORAGE, document.getElementById('set-gemini-model').value.trim() || DEFAULT_GEMINI_MODEL);
+      localStorage.setItem(AI_MODEL_STORAGE, model);
       toast('💾 Đã lưu cài đặt Gemini AI riêng trên máy này.');
     }
 
@@ -3732,6 +4247,8 @@
     // -------------------------------------------------------------------------
     // 13. BOOTSTRAP
     // -------------------------------------------------------------------------
+    const qpEl = document.getElementById('quizlet-prompt-preview');
+    if (qpEl) qpEl.textContent = QUIZLET_PROMPT_LIST;
     loadLocalState();
     applyMascotEverywhere();
     populateAllFolderSelects();
